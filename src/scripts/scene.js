@@ -135,8 +135,8 @@ export function initScene(canvasHost, cards, labelHost) {
     const w = innerWidth, h = innerHeight;
     renderer.setSize(w, h);
     camera.aspect = w / h; camera.updateProjectionMatrix();
-    group.position.x = w > 900 ? 6 : 0; // keep clusters clear of the headline on wide screens
-    group.scale.setScalar(w > 900 ? 1 : 0.75);
+    group.position.x = 0;
+    group.scale.setScalar(w > 900 ? 1.25 : 0.8);
   }
   addEventListener('resize', resize); resize();
 
@@ -151,7 +151,7 @@ export function initScene(canvasHost, cards, labelHost) {
     const hide = innerWidth < 700;
     clusters.forEach((c) => {
       c.level += (c.target - c.level) * 0.12;
-      c.mat.opacity = 0.85 + c.level * 0.15 - (c.level < 0 ? -c.level * 0.55 : 0);
+      c.mat.opacity = 0.5 + c.level * 0.45 - (c.level < 0 ? -c.level * 0.55 : 0);
       c.mat.size = 0.2 + Math.max(c.level, 0) * 0.14;
       v.copy(c.center).applyMatrix4(group.matrixWorld).project(camera);
       c.sx = (v.x * 0.5 + 0.5) * innerWidth; c.sy = (-v.y * 0.5 + 0.5) * innerHeight;
