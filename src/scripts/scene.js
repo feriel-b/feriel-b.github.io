@@ -65,6 +65,14 @@ export function initScene(canvasHost, cards, labelHost) {
     return { card, mat, label, geo, pts, from, to: arr, tags: card.dataset.tags.split('|'), level: 0, target: 0 };
   });
 
+  // Each cluster drifts on its own slow Lissajous path around a home spot on the right-hand side (bottom strip on phones).
+  const HOME = [[0.66, 0.15], [0.84, 0.12], [0.74, 0.38], [0.92, 0.4], [0.64, 0.62], [0.82, 0.6], [0.7, 0.85], [0.9, 0.82]];
+  clusters.forEach((c, i) => {
+    c.fx = HOME[i % HOME.length][0]; c.fy = HOME[i % HOME.length][1];
+    c.w1 = 0.25 + rnd() * 0.35; c.w2 = 0.25 + rnd() * 0.35; c.p1 = rnd() * 6.28; c.p2 = rnd() * 6.28;
+    c.sx = null; c.sy = null;
+  });
+
   // Highlight state is driven by the cards (hover), the hero words (hover on mouse, tap/click on touch)
   // and a readout line under the headline, so the effect is visible without scrolling.
   let hoverId = null, clusterId = null, hoverTag = null, stickyTag = null;
@@ -116,15 +124,42 @@ export function initScene(canvasHost, cards, labelHost) {
     mouseOn = e.pointerType === 'mouse'; px = e.clientX; py = e.clientY;
   }, { passive: true });
   document.addEventListener('pointerleave', () => { mouseOn = false; }, { passive: true });
+
+  // Click-and-drag a cluster (mouse or pen) to move it; it keeps drifting from wherever it is dropped.
+  let drag = null;
+  addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || e.pointerType === 'touch' || innerWidth < 700) return;
+    if (e.target.closest('a, button, summary, .card, .about, .timeline, .more')) return;
+    let best = null, bs = 1;
+    clusters.forEach((c) => {
+      if (c.sx == null) return;
+      const sc = Math.hypot(e.clientX - c.sx, e.clientY - c.sy) / c.sr;
+      if (sc < bs) { bs = sc; best = c; }
+    });
+    if (!best) return;
+    drag = { c: best, dx: best.sx - e.clientX, dy: best.sy - e.clientY };
+    e.preventDefault();
+    document.body.style.cursor = 'grabbing';
+    if (reduce) frame();
+  });
+  addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    drag.c.fx = Math.min(0.97, Math.max(0.03, (e.clientX + drag.dx) / innerWidth));
+    drag.c.fy = Math.min(0.97, Math.max(0.03, (e.clientY + drag.dy) / innerHeight));
+  }, { passive: true });
+  const endDrag = () => { if (drag) { drag = null; document.body.style.cursor = ''; } };
+  addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
   // Mouse over a cluster (screen-space distance to its centre) highlights it and its card.
   function pickCluster() {
     let best = null, bestScore = 1;
-    if (mouseOn && innerWidth >= 700) clusters.forEach((c) => {
+    if (drag) best = drag.c;
+    else if (mouseOn && innerWidth >= 700) clusters.forEach((c) => {
+      if (c.sx == null) return;
       const score = Math.hypot(px - c.sx, py - c.sy) / c.sr;
       if (score < bestScore) { bestScore = score; best = c; }
     });
     const id = best ? best.card.dataset.id : null;
-    if (id !== clusterId) { clusterId = id; refresh(); document.body.style.cursor = id ? 'pointer' : ''; }
+    if (id !== clusterId) { clusterId = id; refresh(); if (!drag) document.body.style.cursor = id ? 'grab' : ''; }
   }
 
   function resize() {
@@ -138,16 +173,16 @@ export function initScene(canvasHost, cards, labelHost) {
   const t0 = performance.now();
   function frame() {
     t += reduce ? 0 : 0.0016;
-    // The clusters orbit on an ellipse around the hero name, in the screen plane, so they never pass behind the text.
     const W = innerWidth, H = innerHeight, small = W < 700;
     const ppu = (H / 2) / (28 * Math.tan(25 * Math.PI / 180)); // pixels per world unit at z = 0
-    // Clusters orbit on the free right-hand side (desktop) or along the bottom edge (phones); the hero text is on the left.
-    const rx = small ? W * 0.4 : W * 0.15, ry = small ? H * 0.06 : H * 0.4;
-    const cx = (small ? W * 0.5 : W * 0.8) + mx * 20, cy = (small ? H * 0.9 : H * 0.5) + my * 14;
     const k = small ? 0.5 : 0.9;
     clusters.forEach((c, i) => {
-      const a = (i / clusters.length) * Math.PI * 2 + t * 0.6;
-      c.sx = cx + rx * Math.cos(a); c.sy = cy + ry * Math.sin(a);
+      const dragging = drag && drag.c === c;
+      const hx = small ? ((i + 0.5) / clusters.length) * W : c.fx * W;
+      const hy = small ? H * 0.9 : c.fy * H;
+      const ax = dragging ? 0 : (small ? W * 0.03 : W * 0.06), ay = dragging ? 0 : (small ? H * 0.03 : H * 0.08);
+      const tx = hx + ax * Math.sin(t * 10.4 * c.w1 + c.p1), ty = hy + ay * Math.sin(t * 10.4 * c.w2 + c.p2);
+      if (c.sx == null) { c.sx = tx; c.sy = ty; } else { const e = dragging ? 0.4 : 0.12; c.sx += (tx - c.sx) * e; c.sy += (ty - c.sy) * e; }
       c.pts.position.set((c.sx - W / 2) / ppu, -(c.sy - H / 2) / ppu, 0);
       c.pts.scale.setScalar(k);
       c.pts.rotation.y = t * 2 + i; c.pts.rotation.x = 0.3;
