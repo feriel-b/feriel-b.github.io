@@ -45,11 +45,9 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
     <h1>Feriel_<br />Bouguecha<span class="cursor" aria-hidden="true"></span></h1>
     <p class="role">Master 2 · Data science &amp; AI</p>
     <p class="tagline">
-      I build <button class="w" data-tag="LLM" style="--a:.8">LLM</button>,
-      <button class="w" data-tag="RAG" style="--a:.6">RAG</button> and
-      <button class="w" data-tag="MLOps" style="--a:.45">MLOps</button> systems and
-      <button class="w" data-tag="XAI" style="--a:.85">test</button> whether they can
-      <button class="w" data-tag="XAI" style="--a:.7">be&nbsp;trusted</button>.
+      Making <button class="w" data-tag="LLM">LLMs</button> and
+      <button class="w" data-tag="Tabular ML">tabular models</button> explain themselves, then checking the explanations are
+      <button class="w" data-tag="XAI">faithful</button>.
     </p>
     <p class="lead">Looking for a Master 2 internship. Hover or tap a highlighted word to see the projects behind it.</p>
     <p id="matches" class="matches" aria-live="polite"></p>
@@ -66,10 +64,20 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
       <div class="about-grid">
         <div>
           <p class="honours">ESPRIT engineering degree, Data Science · Graduated Nov 2026 with highest honours<br /><strong>Mention Excellent · Félicitations du jury · 18/20</strong></p>
-          <p>Data Science &amp; AI engineer focused on Large Language Models, explainable AI and real-world tabular data. My master&rsquo;s thesis compared small LLMs with tree-based models and tested how faithful their explanations are. Exchange year in the M.Sc. Data Science at Philipps-Universität Marburg, after a preparatory cycle at EPFL.</p>
+          <p>Data Science &amp; AI engineer focused on Large Language Models, explainable AI and real-world tabular data. My master&rsquo;s thesis compared small LLMs with tree-based models and tested how faithful their explanations are.</p>
           <p class="meta">French C2 · English C1 · German B1 · Spanish B1</p>
         </div>
         <div class="skills">
+          <div class="cmd"><span class="prompt">$ skills --list</span>
+            <span class="chips">
+              <button class="w" data-tag="LLM">LLM</button>
+              <button class="w" data-tag="RAG">RAG</button>
+              <button class="w" data-tag="MLOps">MLOps</button>
+              <button class="w" data-tag="XAI">XAI</button>
+              <button class="w" data-tag="Tabular ML">Tabular ML</button>
+              <button class="w" data-tag="NLP">NLP</button>
+            </span>
+          </div>
           <div><b>Languages</b><span>Python · R · SQL · SAS</span></div>
           <div><b>ML &amp; GenAI</b><span>PyTorch · TensorFlow · HuggingFace · LangChain · RAG · QLoRA</span></div>
           <div><b>MLOps</b><span>Docker · Kubernetes · MLflow · CI/CD · FastAPI</span></div>
@@ -165,9 +173,9 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
     @keyframes blink { 50% { opacity:0; } }
     .role { margin:0 0 6px; font-size:clamp(15px,1.6vw,19px); color:var(--mut); }
     .tagline { font-size:clamp(15px,1.6vw,19px); line-height:1.8; color:var(--mut); max-width:30em; margin:0 0 14px; }
-    .tagline .w { font-weight:600; color:var(--fg); }
-    .w { font:inherit; color:inherit; letter-spacing:inherit; border:0; border-radius:10px; padding:0 8px; margin:0 -2px; cursor:pointer; background:rgba(74,125,245,var(--a)); transition:box-shadow .15s, transform .15s; }
-    .w.on { box-shadow:0 0 0 3px rgba(22,25,58,.55); transform:translateY(-1px); }
+    .cmd { margin-bottom:12px; } .cmd .prompt { display:block; font:15px ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace; color:#7b3fd8; margin-bottom:6px; } .cmd .chips { display:flex; flex-wrap:wrap; gap:8px; } .cmd .w { margin:0; padding:3px 12px; font-size:14px; font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; }
+    .w { font:inherit; font-weight:700; color:var(--fg); letter-spacing:inherit; cursor:pointer; padding:0 12px; margin:0 2px; border-radius:10px; background:rgba(255,255,255,.5); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.95); box-shadow:0 4px 14px rgba(60,50,140,.16), inset 0 1px 0 rgba(255,255,255,.9); transition:box-shadow .15s, transform .15s, background .15s; }
+    .w.on { background:rgba(255,255,255,.88); box-shadow:0 0 0 2px rgba(22,25,58,.4), 0 6px 18px rgba(60,50,140,.25); transform:translateY(-1px); }
     .matches { min-height:2.4em; margin:0 0 6px; color:var(--mut); font-size:15px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
     .mchip { font:600 13px system-ui; color:var(--fg); background:rgba(255,255,255,.7); border:1px solid var(--line); border-radius:99px; padding:3px 11px; cursor:pointer; }
     .w:focus-visible { outline:2px solid var(--fg); outline-offset:2px; }
