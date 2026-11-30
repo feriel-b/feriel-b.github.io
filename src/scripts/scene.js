@@ -4,8 +4,6 @@ import {
 
 // Latent-space background: one point cloud per project. Purely decorative; the cards carry the content.
 const COLORS = [0xe23c64, 0x2a5be0, 0x0e9f78, 0xd9921a, 0x7b3fd8, 0x1a8fd6, 0xc2410c, 0x4d7c0f];
-const EDGE = new Vector3(2.6, 0, 0);
-const CENTERS = [[-1, -3, -1], [8, 6, 3], [10, -5, -4], [-4, -6, 3], [2, 8, -8], [3, -11, -2], [11, -1, -9], [-9, -8, 8]];
 
 export function initScene(canvasHost, cards, labelHost) {
   let renderer = null;
@@ -24,7 +22,7 @@ export function initScene(canvasHost, cards, labelHost) {
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(50, 1, 0.1, 200);
-  camera.position.set(0, 1, 28);
+  camera.position.set(0, 0, 28);
   const group = new Group();
   scene.add(group);
 
@@ -41,15 +39,15 @@ export function initScene(canvasHost, cards, labelHost) {
       });
       return { card, label, tags: card.dataset.tags.split('|'), target: 0 };
     }
-    const n = 360, arr = new Float32Array(n * 3), c = CENTERS[i % CENTERS.length];
+    const n = 360, arr = new Float32Array(n * 3);
     for (let k = 0; k < n; k++) {
-      arr[k * 3] = c[0] + gauss() * 1.7;
-      arr[k * 3 + 1] = c[1] + gauss() * 1.4;
-      arr[k * 3 + 2] = c[2] + gauss() * 1.7;
+      arr[k * 3] = gauss() * 1.1;
+      arr[k * 3 + 1] = gauss() * 0.95;
+      arr[k * 3 + 2] = gauss() * 1.1;
     }
     // Opening animation: every point starts as random noise and converges to its cluster.
     const from = new Float32Array(n * 3);
-    for (let k = 0; k < n * 3; k++) from[k] = (rnd() - 0.5) * 60;
+    for (let k = 0; k < n * 3; k++) from[k] = (rnd() - 0.5) * 40;
     const geo = new BufferGeometry();
     geo.setAttribute('position', new BufferAttribute(reduce ? arr : from.slice(), 3));
     const mat = new PointsMaterial({ size: 0.2, color: COLORS[i % COLORS.length], transparent: true, opacity: 0.85, depthWrite: false });
@@ -64,7 +62,7 @@ export function initScene(canvasHost, cards, labelHost) {
       card.querySelector('details').open = true;
     });
     labelHost.appendChild(label);
-    return { card, mat, label, geo, from, to: arr, center: new Vector3(...c), tags: card.dataset.tags.split('|'), level: 0, target: 0 };
+    return { card, mat, label, geo, pts, from, to: arr, tags: card.dataset.tags.split('|'), level: 0, target: 0 };
   });
 
   // Highlight state is driven by the cards (hover), the hero words (hover on mouse, tap/click on touch)
@@ -118,7 +116,6 @@ export function initScene(canvasHost, cards, labelHost) {
     mouseOn = e.pointerType === 'mouse'; px = e.clientX; py = e.clientY;
   }, { passive: true });
   document.addEventListener('pointerleave', () => { mouseOn = false; }, { passive: true });
-  const edge = new Vector3();
   // Mouse over a cluster (screen-space distance to its centre) highlights it and its card.
   function pickCluster() {
     let best = null, bestScore = 1;
@@ -130,13 +127,9 @@ export function initScene(canvasHost, cards, labelHost) {
     if (id !== clusterId) { clusterId = id; refresh(); document.body.style.cursor = id ? 'pointer' : ''; }
   }
 
-  const v = new Vector3();
   function resize() {
-    const w = innerWidth, h = innerHeight;
-    renderer.setSize(w, h);
-    camera.aspect = w / h; camera.updateProjectionMatrix();
-    group.position.x = 0;
-    group.scale.setScalar(w > 900 ? 1.25 : 0.8);
+    renderer.setSize(innerWidth, innerHeight);
+    camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
   }
   addEventListener('resize', resize); resize();
 
@@ -145,20 +138,26 @@ export function initScene(canvasHost, cards, labelHost) {
   const t0 = performance.now();
   function frame() {
     t += reduce ? 0 : 0.0016;
-    group.rotation.y = -0.45 + t + mx * 0.5;
-    group.rotation.x = 0.15 + my * 0.25;
-    group.updateMatrixWorld();
-    const hide = innerWidth < 700;
-    clusters.forEach((c) => {
+    // The clusters orbit on an ellipse around the hero name, in the screen plane, so they never pass behind the text.
+    const W = innerWidth, H = innerHeight, small = W < 700;
+    const ppu = (H / 2) / (28 * Math.tan(25 * Math.PI / 180)); // pixels per world unit at z = 0
+    const h1 = document.querySelector('h1');
+    const nameHalf = h1 ? h1.getBoundingClientRect().width / 2 : 300;
+    const rx = Math.min(W * 0.46, Math.max(nameHalf + 120, W * 0.36));
+    const ry = H * 0.46, cx = W / 2 + mx * 24, cy = H * 0.5 + my * 16;
+    const k = small ? 0.6 : 1;
+    clusters.forEach((c, i) => {
+      const a = (i / clusters.length) * Math.PI * 2 + t * 0.6;
+      c.sx = cx + rx * Math.cos(a); c.sy = cy + ry * Math.sin(a);
+      c.pts.position.set((c.sx - W / 2) / ppu, -(c.sy - H / 2) / ppu, 0);
+      c.pts.scale.setScalar(k);
+      c.pts.rotation.y = t * 2 + i; c.pts.rotation.x = 0.3;
+      c.sr = Math.max(40, 2.4 * ppu * k);
       c.level += (c.target - c.level) * 0.12;
       c.mat.opacity = 0.5 + c.level * 0.45 - (c.level < 0 ? -c.level * 0.55 : 0);
       c.mat.size = 0.2 + Math.max(c.level, 0) * 0.14;
-      v.copy(c.center).applyMatrix4(group.matrixWorld).project(camera);
-      c.sx = (v.x * 0.5 + 0.5) * innerWidth; c.sy = (-v.y * 0.5 + 0.5) * innerHeight;
-      edge.copy(c.center).add(EDGE).applyMatrix4(group.matrixWorld).project(camera);
-      c.sr = Math.max(40, Math.hypot((edge.x * 0.5 + 0.5) * innerWidth - c.sx, (-edge.y * 0.5 + 0.5) * innerHeight - c.sy));
-      c.label.style.transform = `translate(${(v.x * 0.5 + 0.5) * innerWidth}px, ${(-v.y * 0.5 + 0.5) * innerHeight - 40}px) translate(-50%,-100%)`;
-      c.label.style.display = hide ? 'none' : '';
+      c.label.style.transform = `translate(${c.sx}px, ${c.sy - 40}px) translate(-50%,-100%)`;
+      c.label.style.display = small ? 'none' : '';
     });
     pickCluster();
     if (prog < 1) {

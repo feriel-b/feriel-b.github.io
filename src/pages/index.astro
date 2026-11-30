@@ -3,6 +3,16 @@ import projects from '../data/projects.json';
 import ProjectArt from '../components/ProjectArt.astro';
 import '@fontsource/space-grotesk/500.css';
 import '@fontsource/space-grotesk/700.css';
+const timeline = [
+  { when: 'Nov 2026', what: 'Graduated from ESPRIT', note: 'Engineering degree, Data Science. Highest honours: Mention Excellent, Félicitations du jury, 18/20.' },
+  { when: 'Sep 2026', what: 'Started at Dauphine', note: '' },
+  { when: 'Apr – Aug 2026', what: 'End-of-studies project (PFE)', note: 'Small LLMs vs tree-based models on tabular data, and how faithful their explanations are.' },
+  { when: 'Oct 2025 – Sep 2026', what: 'Exchange year, Philipps-Universität Marburg', note: 'M.Sc. Data Science.' },
+  { when: 'Summer 2025', what: 'BIAT internship', note: 'Anomaly detection and customer segmentation on financial ratios.' },
+  { when: 'Jun – Jul 2025', what: 'EY internship', note: 'SAS to Viya migration: code parsing and lineage extraction.' },
+  { when: '2022', what: 'Started at ESPRIT', note: 'Engineering cycle in Data Science. Ranked 1st in 4th year.' },
+  { when: '2020 – 2022', what: 'Preparatory cycle at EPFL', note: '' },
+];
 const COLORS = ['#e23c64', '#2a5be0', '#0e9f78', '#d9921a', '#7b3fd8', '#1a8fd6', '#c2410c', '#4d7c0f'];
 const site = 'https://feriel-b.github.io/';
 const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainability and MLOps projects.';
@@ -65,6 +75,18 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
           <div><b>Data</b><span>Spark · PostgreSQL · MongoDB · FAISS · Qdrant · Power BI</span></div>
         </div>
       </div>
+    </section>
+    <section aria-labelledby="path" class="timeline reveal">
+      <h2 id="path">Path</h2>
+      <ol>
+        {timeline.map((t) => (
+          <li>
+            <span class="when">{t.when}</span>
+            <strong>{t.what}</strong>
+            {t.note && <span class="note">{t.note}</span>}
+          </li>
+        ))}
+      </ol>
     </section>
     <section aria-labelledby="work">
       <h2 id="work">Selected work</h2>
@@ -176,6 +198,14 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
     .links { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 18px; align-items:center; }
     .about { margin-top:8px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:4px 24px 20px; backdrop-filter:blur(16px); box-shadow:0 10px 34px rgba(30,30,90,.14); }
     .about h2 { margin-top:18px; }
+    .timeline { margin-top:20px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:4px 24px 22px; backdrop-filter:blur(16px); box-shadow:0 10px 34px rgba(30,30,90,.14); }
+    .timeline h2 { margin-top:18px; }
+    .timeline ol { list-style:none; margin:0; padding:0 0 0 22px; border-left:2px solid rgba(123,63,216,.35); }
+    .timeline li { position:relative; padding:0 0 18px 18px; display:grid; gap:2px; }
+    .timeline li:last-child { padding-bottom:0; }
+    .timeline li::before { content:''; position:absolute; left:-30px; top:6px; width:12px; height:12px; border-radius:50%; background:#fff; border:3px solid #7b3fd8; }
+    .timeline .when { font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--mut); font-weight:600; }
+    .timeline .note { color:var(--mut); font-size:15px; max-width:42em; }
     .about-grid { display:grid; grid-template-columns:1.25fr 1fr; gap:24px; }
     .about p { margin:0 0 10px; max-width:40em; }
     .honours { background:rgba(22,25,58,.88); color:#fff; border-radius:12px; padding:10px 14px; font-size:14.5px; }
