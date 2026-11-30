@@ -141,11 +141,10 @@ export function initScene(canvasHost, cards, labelHost) {
     // The clusters orbit on an ellipse around the hero name, in the screen plane, so they never pass behind the text.
     const W = innerWidth, H = innerHeight, small = W < 700;
     const ppu = (H / 2) / (28 * Math.tan(25 * Math.PI / 180)); // pixels per world unit at z = 0
-    const h1 = document.querySelector('h1');
-    const nameHalf = h1 ? h1.getBoundingClientRect().width / 2 : 300;
-    const rx = Math.min(W * 0.46, Math.max(nameHalf + 120, W * 0.36));
-    const ry = H * 0.46, cx = W / 2 + mx * 24, cy = H * 0.5 + my * 16;
-    const k = small ? 0.6 : 1;
+    // Clusters orbit on the free right-hand side (desktop) or along the bottom edge (phones); the hero text is on the left.
+    const rx = small ? W * 0.4 : W * 0.15, ry = small ? H * 0.06 : H * 0.4;
+    const cx = (small ? W * 0.5 : W * 0.8) + mx * 20, cy = (small ? H * 0.9 : H * 0.5) + my * 14;
+    const k = small ? 0.5 : 0.9;
     clusters.forEach((c, i) => {
       const a = (i / clusters.length) * Math.PI * 2 + t * 0.6;
       c.sx = cx + rx * Math.cos(a); c.sy = cy + ry * Math.sin(a);
