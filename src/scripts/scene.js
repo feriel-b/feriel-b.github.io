@@ -3,9 +3,9 @@ import {
 } from 'three';
 
 // Latent-space background: one point cloud per project. Purely decorative; the cards carry the content.
-const COLORS = [0xe23c64, 0x2a5be0, 0x0e9f78, 0xd9921a, 0x7b3fd8, 0x1a8fd6, 0xc2410c];
+const COLORS = [0xe23c64, 0x2a5be0, 0x0e9f78, 0xd9921a, 0x7b3fd8, 0x1a8fd6, 0xc2410c, 0x4d7c0f];
 const EDGE = new Vector3(2.6, 0, 0);
-const CENTERS = [[-1, -3, -1], [8, 6, 3], [10, -5, -4], [-4, -6, 3], [2, 8, -8], [3, -11, -2], [11, -1, -9]];
+const CENTERS = [[-1, -3, -1], [8, 6, 3], [10, -5, -4], [-4, -6, 3], [2, 8, -8], [3, -11, -2], [11, -1, -9], [-9, -8, 8]];
 
 export function initScene(canvasHost, cards, labelHost) {
   let renderer;

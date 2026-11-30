@@ -226,5 +226,37 @@
         "url": "https://github.com/feriel-b/Educational-Performance-Analysis"
       }
     ]
+  },
+  {
+    "id": "siliana",
+    "short": "Siliana graph mining",
+    "title": "Forest–Road–Urban Graph Mining: Siliana, Tunisia",
+    "pitch": "How forests, roads and urban zones connect in the Siliana governorate, studied as a graph built from GIS layers.",
+    "context": "Graph Mining course project, 2026",
+    "kind": "Course project",
+    "status": "In progress",
+    "tags": [
+      "Graph ML",
+      "GIS"
+    ],
+    "stack": [
+      "Python",
+      "GeoPandas",
+      "NetworkX",
+      "PyTorch",
+      "qgis2web"
+    ],
+    "role": "",
+    "did": [
+      "Builds the road network as a weighted graph, with forest patches and urban zones attached to it, from GIS layers of forest polygons, roads and urban zones.",
+      "Measures road length inside forests and finds the most important junctions.",
+      "Predicts links between nearby forest patches.",
+      "Counts triangles and compares them with random graphs that keep the same degrees.",
+      "Compares the road surroundings of different forest patches.",
+      "Removes bridges and measures how many urban–forest connections that cuts.",
+      "Trains a GCN and an MLP to predict forest road density on a held-out part of the map.",
+      "Final output: an executed notebook and an interactive qgis2web map."
+    ],
+    "links": []
   }
 ]
