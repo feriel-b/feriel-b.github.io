@@ -41,8 +41,9 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
   <div id="labels" aria-hidden="true"></div>
 
   <header class="wrap hero">
-    <p class="eyebrow">Master 2 · Data science &amp; AI</p>
-    <h1>Feriel<br />Bouguecha</h1>
+    <p class="eyebrow">~/portfolio $ whoami</p>
+    <h1>Feriel_<br />Bouguecha<span class="cursor" aria-hidden="true"></span></h1>
+    <p class="role">Master 2 · Data science &amp; AI</p>
     <p class="tagline">
       I build <button class="w" data-tag="LLM" style="--a:.8">LLM</button>,
       <button class="w" data-tag="RAG" style="--a:.6">RAG</button> and
@@ -156,17 +157,21 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
     .plabel.active { background:#fff; box-shadow:0 4px 18px rgba(30,30,90,.25); }
     .wrap { position:relative; z-index:2; max-width:1080px; margin:0 auto; padding:0 20px; }
     .hero { padding-top:64px; padding-bottom:32px; }
-    .hero { text-align:center; padding-top:84px; }
-    .eyebrow { display:inline-block; color:var(--fg); font-size:13px; letter-spacing:.1em; text-transform:uppercase; margin:0; padding:6px 18px; border-radius:99px; background:rgba(255,255,255,.75); border:1px solid var(--line); }
-    h1 { font-size:clamp(54px,10.5vw,120px); line-height:1.0; letter-spacing:-.035em; margin:26px 0 22px; font-weight:700; color:#000; }
-    .tagline { font-size:clamp(18px,2.2vw,24px); line-height:1.7; color:var(--mut); max-width:26em; margin:0 auto 14px; }
+    .hero { text-align:left; padding-top:96px; }
+    .hero .eyebrow, .hero h1, .hero .role, .hero .tagline { font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono','Courier New',monospace; }
+    .eyebrow { display:block; color:#7b3fd8; font-size:16px; letter-spacing:0; text-transform:none; margin:0; padding:0; background:none; border:0; }
+    h1 { font-size:clamp(40px,8vw,118px); line-height:1.02; letter-spacing:-.06em; margin:18px 0 18px; font-weight:800; color:#000; }
+    .cursor { display:inline-block; width:.5em; height:.85em; margin-left:.12em; background:#7b3fd8; vertical-align:-.04em; animation:blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity:0; } }
+    .role { margin:0 0 6px; font-size:clamp(15px,1.6vw,19px); color:var(--mut); }
+    .tagline { font-size:clamp(15px,1.6vw,19px); line-height:1.8; color:var(--mut); max-width:30em; margin:0 0 14px; }
     .tagline .w { font-weight:600; color:var(--fg); }
     .w { font:inherit; color:inherit; letter-spacing:inherit; border:0; border-radius:10px; padding:0 8px; margin:0 -2px; cursor:pointer; background:rgba(74,125,245,var(--a)); transition:box-shadow .15s, transform .15s; }
     .w.on { box-shadow:0 0 0 3px rgba(22,25,58,.55); transform:translateY(-1px); }
-    .matches { justify-content:center; min-height:2.4em; margin:0 0 6px; color:var(--mut); font-size:15px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .matches { min-height:2.4em; margin:0 0 6px; color:var(--mut); font-size:15px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
     .mchip { font:600 13px system-ui; color:var(--fg); background:rgba(255,255,255,.7); border:1px solid var(--line); border-radius:99px; padding:3px 11px; cursor:pointer; }
     .w:focus-visible { outline:2px solid var(--fg); outline-offset:2px; }
-    .lead { font-size:16px; color:var(--mut); max-width:30em; margin:0 auto 10px; }
+    .lead { font-size:16px; color:var(--mut); max-width:30em; margin:0 0 10px; }
     .links a { font-weight:600; margin-right:16px; }
     .contact a { font-weight:600; }
     h2 { font-size:22px; margin:36px 0 14px; }
@@ -195,7 +200,7 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
     .cta { display:inline-block; background:var(--fg); color:#fff !important; text-decoration:none; padding:9px 18px; border-radius:99px; box-shadow:0 8px 24px rgba(22,25,58,.25); transition:transform .15s, box-shadow .15s; }
     .cta:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(22,25,58,.32); }
     .cta:focus-visible { outline:2px solid var(--fg); outline-offset:3px; }
-    .links { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 18px; align-items:center; }
+    .links { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; }
     .about { margin-top:8px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:4px 24px 20px; backdrop-filter:blur(16px); box-shadow:0 10px 34px rgba(30,30,90,.14); }
     .about h2 { margin-top:18px; }
     .timeline { margin-top:20px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:4px 24px 22px; backdrop-filter:blur(16px); box-shadow:0 10px 34px rgba(30,30,90,.14); }
@@ -220,7 +225,7 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
     .more { margin-top:20px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:4px 22px 18px; backdrop-filter:blur(16px); } .more h2 { margin-top:16px; } .morelist { padding-left:20px; margin:0; } .morelist li { margin-bottom:10px; max-width:46em; }
     .foot { padding-top:48px; padding-bottom:36px; color:var(--mut); font-size:14px; }
     @media (max-width:700px) { #scene { opacity:.3; } }
-    @media (prefers-reduced-motion: reduce) { .card { transition:none; } .card:hover, .card.hit { transform:none; } .js .reveal { opacity:1; transform:none; transition:none; } }
+    @media (prefers-reduced-motion: reduce) { .cursor { animation:none; } .card { transition:none; } .card:hover, .card.hit { transform:none; } .js .reveal { opacity:1; transform:none; transition:none; } }
   </style>
 </body>
 </html>
