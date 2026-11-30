@@ -3,7 +3,7 @@ import projects from '../data/projects.json';
 import ProjectArt from '../components/ProjectArt.astro';
 import '@fontsource/space-grotesk/500.css';
 import '@fontsource/space-grotesk/700.css';
-const COLORS = ['#e23c64', '#2a5be0', '#0e9f78', '#d9921a', '#7b3fd8', '#1a8fd6', '#c2410c'];
+const COLORS = ['#e23c64', '#2a5be0', '#0e9f78', '#d9921a', '#7b3fd8', '#1a8fd6', '#c2410c', '#4d7c0f'];
 const site = 'https://feriel-b.github.io/';
 const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainability and MLOps projects.';
 ---
@@ -71,12 +71,12 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
         {projects.map((p, i) => (
           <article class="card reveal" data-id={p.id} data-name={p.short} data-tags={p.tags.join('|')}>
             <ProjectArt id={p.id} color={COLORS[i % COLORS.length]} />
-            <p class="kind">{p.context}</p>
+            <p class="kind">{p.context}{p.status && <span class="pill">{p.status}</span>}</p>
             <h3>{p.title}</h3>
             <p class="pitch">{p.pitch}</p>
             <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
             <details>
-              <summary>What I did</summary>
+              <summary>{p.status ? "What it covers" : "What I did"}</summary>
               {p.role && <p class="role"><strong>Role:</strong> {p.role}</p>}
               <ul>{p.did.map((d) => <li>{d}</li>)}</ul>
               {p.note && <p class="note">{p.note}</p>}
@@ -182,6 +182,7 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
     .skills b { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--mut); }
     .skills span { font-weight:600; }
     @media (max-width:760px) { .about-grid { grid-template-columns:1fr; } }
+    .pill { display:inline-block; margin-left:8px; padding:1px 9px; border-radius:99px; background:rgba(77,124,15,.16); border:1px solid rgba(77,124,15,.45); color:#2f4a0a; font-weight:700; font-size:12px; }
     .more { margin-top:20px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:4px 22px 18px; backdrop-filter:blur(16px); } .more h2 { margin-top:16px; } .morelist { padding-left:20px; margin:0; } .morelist li { margin-bottom:10px; max-width:46em; }
     .foot { padding-top:48px; padding-bottom:36px; color:var(--mut); font-size:14px; }
     @media (max-width:700px) { #scene { opacity:.3; } }

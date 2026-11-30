@@ -50,6 +50,13 @@ const wave = Array.from({ length: 61 }, (_, i) => `${i * 5},${35 + Math.sin(i * 
       <path d={`M${x - 18} ${(q1 + q3) / 2}h36`} class="line" />
     </g>)}
   </g>)}
+  {id === 'siliana' && (<g>
+    {[[30, 40, 26], [92, 22, 20], [96, 50, 14]].map(([x, y, r]) => <ellipse cx={x} cy={y} rx={r} ry={r * 0.7} class="soft" />)}
+    <path d="M6 58L52 36L100 36L160 18M100 36L130 56L190 52M160 18L220 30L282 14M190 52L236 62L282 48M220 30L236 62" class="line" />
+    {[[52, 36], [100, 36], [160, 18], [130, 56], [190, 52], [220, 30], [236, 62]].map(([x, y]) => <circle cx={x} cy={y} r="4.2" class="fill" />)}
+    <path d="M190 52L220 30" class="bridge" />
+    <rect x="246" y="26" width="30" height="20" rx="3" class="soft" /><rect x="252" y="32" width="8" height="8" class="fill" /><rect x="264" y="32" width="8" height="8" class="fill" />
+  </g>)}
 </svg>
 <style>
   .art { display:block; width:100%; height:56px; margin:-4px 0 10px; }
@@ -58,5 +65,6 @@ const wave = Array.from({ length: 61 }, (_, i) => `${i * 5},${35 + Math.sin(i * 
   .art .neg { fill:#2a5be0; }
   .art .line { fill:none; stroke:var(--c); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .art .ring { fill:none; stroke:#16193a; stroke-width:1.5; stroke-dasharray:3 3; }
+  .art .bridge { fill:none; stroke:#16193a; stroke-width:3; stroke-linecap:round; stroke-dasharray:1 7; }
   .art .arrow { marker-end:none; }
 </style>
