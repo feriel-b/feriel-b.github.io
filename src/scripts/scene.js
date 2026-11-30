@@ -8,17 +8,19 @@ const EDGE = new Vector3(2.6, 0, 0);
 const CENTERS = [[-1, -3, -1], [8, 6, 3], [10, -5, -4], [-4, -6, 3], [2, 8, -8], [3, -11, -2], [11, -1, -9], [-9, -8, 8]];
 
 export function initScene(canvasHost, cards, labelHost) {
-  let renderer;
+  let renderer = null;
   try {
     renderer = new WebGLRenderer({ antialias: true, alpha: true });
   } catch (e) {
-    canvasHost.remove();
-    return; // no WebGL: the page still works as plain cards
+    canvasHost.remove(); // no WebGL: skip the 3D layer, keep the word/card interactions below
   }
+  const gl = !!renderer;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.setClearColor(0x000000, 0);
-  canvasHost.appendChild(renderer.domElement);
+  if (gl) {
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setClearColor(0x000000, 0);
+    canvasHost.appendChild(renderer.domElement);
+  }
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(50, 1, 0.1, 200);
@@ -31,6 +33,14 @@ export function initScene(canvasHost, cards, labelHost) {
   const gauss = () => { let u = 0; for (let i = 0; i < 6; i++) u += rnd(); return u - 3; };
 
   const clusters = cards.map((card, i) => {
+    if (!gl) {
+      const label = document.createElement('button'); // detached: only used by the readout chips
+      label.addEventListener('click', () => {
+        card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        card.querySelector('details').open = true;
+      });
+      return { card, label, tags: card.dataset.tags.split('|'), target: 0 };
+    }
     const n = 360, arr = new Float32Array(n * 3), c = CENTERS[i % CENTERS.length];
     for (let k = 0; k < n; k++) {
       arr[k * 3] = c[0] + gauss() * 1.7;
@@ -99,6 +109,8 @@ export function initScene(canvasHost, cards, labelHost) {
     w.addEventListener('focus', () => { if (w.matches(':focus-visible')) { hoverTag = w.dataset.tag; refresh(); } });
     w.addEventListener('blur', () => { hoverTag = null; refresh(); });
   });
+
+  if (!gl) return; // everything below is the 3D layer
 
   let mx = 0, my = 0, px = -1, py = -1, mouseOn = false;
   addEventListener('pointermove', (e) => {
