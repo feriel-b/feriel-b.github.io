@@ -3,7 +3,7 @@ import {
 } from 'three';
 
 // Latent-space background: one point cloud per project. Purely decorative; the cards carry the content.
-const COLORS = [0xe23c64, 0x2a5be0, 0x0e9f78, 0xd9921a, 0x7b3fd8, 0x1a8fd6, 0xc2410c, 0x4d7c0f];
+const COLORS = [0xe23c64, 0x2a5be0, 0x0e9f78, 0xd9921a, 0x7b3fd8, 0x1a8fd6, 0xc2410c, 0x4d7c0f, 0x0e7490];
 
 export function initScene(canvasHost, cards, labelHost) {
   let renderer = null;
@@ -66,7 +66,7 @@ export function initScene(canvasHost, cards, labelHost) {
   });
 
   // Each cluster drifts on its own slow Lissajous path around a home spot on the right-hand side (bottom strip on phones).
-  const HOME = [[0.66, 0.15], [0.84, 0.12], [0.74, 0.38], [0.92, 0.4], [0.64, 0.62], [0.82, 0.6], [0.7, 0.85], [0.9, 0.82]];
+  const HOME = [[0.66, 0.15], [0.84, 0.12], [0.74, 0.38], [0.92, 0.4], [0.64, 0.62], [0.82, 0.6], [0.7, 0.85], [0.9, 0.82], [0.67, 0.33]];
   clusters.forEach((c, i) => {
     c.fx = HOME[i % HOME.length][0]; c.fy = HOME[i % HOME.length][1];
     c.w1 = 0.25 + rnd() * 0.35; c.w2 = 0.25 + rnd() * 0.35; c.p1 = rnd() * 6.28; c.p2 = rnd() * 6.28;
