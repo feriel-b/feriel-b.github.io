@@ -270,16 +270,7 @@
       "Data quality",
       "Data engineering"
     ],
-    "stack": [
-      "Hub'Eau",
-      "SPW",
-      "Rijkswaterstaat",
-      "Record linkage",
-      "Jaro–Winkler",
-      "Haversine",
-      "Cohen's κ",
-      "SHA-256"
-    ],
+    "stack": [],
     "role": "",
     "summary": "What we did",
     "did": [

@@ -113,7 +113,7 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
             <p class="kind">{p.context}{p.status && <span class="pill">{p.status}</span>}</p>
             <h3>{p.title}</h3>
             <p class="pitch">{p.pitch}</p>
-            <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
+            {p.stack.length > 0 && <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>}
             <details>
               <summary>{p.status ? "What it covers" : p.summary || "What I did"}</summary>
               {p.role && <p class="role"><strong>Role:</strong> {p.role}</p>}
