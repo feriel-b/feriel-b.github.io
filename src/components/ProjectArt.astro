@@ -7,6 +7,7 @@ const blobs = [[60, 30], [140, 46], [228, 26]];
 let seed = 3;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const pts = blobs.flatMap(([x, y]) => Array.from({ length: 16 }, () => [x + (rnd() - 0.5) * 46, y + (rnd() - 0.5) * 26]));
+const river = Array.from({ length: 37 }, (_, i) => `${104 + i * 5},${35 + Math.sin(i * 0.32) * 14}`);
 const wave = Array.from({ length: 61 }, (_, i) => `${i * 5},${35 + Math.sin(i * 0.55) * (8 + 14 * Math.abs(Math.sin(i * 0.13)))}`).join(' ');
 ---
 <svg class="art" viewBox="0 0 300 70" role="img" aria-hidden="true" style={`--c:${c}`}>
@@ -57,6 +58,15 @@ const wave = Array.from({ length: 61 }, (_, i) => `${i * 5},${35 + Math.sin(i * 
     <path d="M190 52L220 30" class="bridge" />
     <rect x="246" y="26" width="30" height="20" rx="3" class="soft" /><rect x="252" y="32" width="8" height="8" class="fill" /><rect x="264" y="32" width="8" height="8" class="fill" />
   </g>)}
+  {id === 'meuse' && (<g>
+    {[[14, 8, 'rect'], [14, 28, 'round'], [14, 48, 'rect']].map(([x, y, k]) => <rect x={x} y={y} width="30" height="14" rx={k === 'round' ? 7 : 2} class="soft" />)}
+    <path d="M44 15C66 15 66 35 84 35M44 35H84M44 55C66 55 66 35 84 35" class="line" />
+    <circle cx="90" cy="35" r="6" class="fill" />
+    <polyline points={river.slice(0, 18).join(' ')} class="line" />
+    <polyline points={river.slice(17, 25).join(' ')} class="gap" />
+    <polyline points={river.slice(24).join(' ')} class="line" />
+    {river.filter((_, i) => i % 3 === 0 && (i < 18 || i > 24)).map((p) => { const [x, y] = p.split(','); return <circle cx={x} cy={y} r="2.4" class="fill" />; })}
+  </g>)}
 </svg>
 <style>
   .art { display:block; width:100%; height:56px; margin:-4px 0 10px; }
@@ -66,5 +76,6 @@ const wave = Array.from({ length: 61 }, (_, i) => `${i * 5},${35 + Math.sin(i * 
   .art .line { fill:none; stroke:var(--c); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .art .ring { fill:none; stroke:#16193a; stroke-width:1.5; stroke-dasharray:3 3; }
   .art .bridge { fill:none; stroke:#16193a; stroke-width:3; stroke-linecap:round; stroke-dasharray:1 7; }
+  .art .gap { fill:none; stroke:#16193a; stroke-width:2; stroke-linecap:round; stroke-dasharray:2 5; }
   .art .arrow { marker-end:none; }
 </style>

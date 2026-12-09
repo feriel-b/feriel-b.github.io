@@ -13,7 +13,7 @@ const timeline = [
   { when: '2022', what: 'Started at ESPRIT', note: 'Engineering cycle in Data Science. Ranked 1st in 4th year.' },
   { when: '2020 – 2022', what: 'Preparatory cycle at EPFL', note: '' },
 ];
-const COLORS = ['#e23c64', '#2a5be0', '#0e9f78', '#d9921a', '#7b3fd8', '#1a8fd6', '#c2410c', '#4d7c0f'];
+const COLORS = ['#e23c64', '#2a5be0', '#0e9f78', '#d9921a', '#7b3fd8', '#1a8fd6', '#c2410c', '#4d7c0f', '#0e7490'];
 const site = 'https://feriel-b.github.io/';
 const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainability and MLOps projects.';
 ---
@@ -58,7 +58,7 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
       <a class="hpill dark" href="/Feriel_Bouguecha_CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
     </div>
     <div class="badges">
-      <a class="badge" href="#work"><span>Projects</span><b style="background:#7b3fd8" data-count="8">8</b></a>
+      <a class="badge" href="#work"><span>Projects</span><b style="background:#7b3fd8" data-count={projects.length}>{projects.length}</b></a>
       <span class="badge"><span>Degree</span><b style="background:#2a5be0"><span data-count="18">18</span>/20</b></span>
       <span class="badge"><span><i class="live" aria-hidden="true"></i>Status</span><b style="background:#0e9f78">open to M2 internship</b></span>
     </div>
@@ -113,9 +113,9 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
             <p class="kind">{p.context}{p.status && <span class="pill">{p.status}</span>}</p>
             <h3>{p.title}</h3>
             <p class="pitch">{p.pitch}</p>
-            <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
+            {p.stack.length > 0 && <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>}
             <details>
-              <summary>{p.status ? "What it covers" : "What I did"}</summary>
+              <summary>{p.status ? "What it covers" : p.summary || "What I did"}</summary>
               {p.role && <p class="role"><strong>Role:</strong> {p.role}</p>}
               <ul>{p.did.map((d) => <li>{d}</li>)}</ul>
               {p.note && <p class="note">{p.note}</p>}
