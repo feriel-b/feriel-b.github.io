@@ -1,0 +1,30 @@
+[
+  {
+    "org": "BIAT",
+    "role": "Data Science Intern",
+    "when": "Aug 2025",
+    "summary": "Customer segmentation with Bayesian Gaussian mixture clustering, an ensemble anomaly-detection model (Isolation Forest, KNN, autoencoder, One-Class SVM) on discretized financial ratios, and a cosine-KNN similarity search pipeline.",
+    "tags": ["Anomaly detection", "Clustering", "Feature engineering", "Python"]
+  },
+  {
+    "org": "EY Tunisia",
+    "role": "Data Science Intern",
+    "when": "Jun – Aug 2025",
+    "summary": "Reverse-engineered SAS scripts to extract their business logic, variables and procedures ahead of a migration to SAS Viya, and built Python tools that automate the extraction.",
+    "tags": ["SAS", "Python", "Code parsing", "Data lineage"]
+  },
+  {
+    "org": "CPA Tunisie",
+    "role": "Data Science Intern",
+    "when": "Jul – Aug 2024",
+    "summary": "Financial data analysis with Python and statistical modelling, and Power BI dashboards for KPI monitoring.",
+    "tags": ["Python", "Statistics", "Power BI"]
+  },
+  {
+    "org": "Cyberesa",
+    "role": "BI Intern",
+    "when": "Jul 2023",
+    "summary": "",
+    "tags": []
+  }
+]
