@@ -1,0 +1,8 @@
+[
+  { "issuer": "NVIDIA", "title": "Fundamentals of Deep Learning" },
+  { "issuer": "NVIDIA", "title": "Transformer-Based NLP" },
+  { "issuer": "NVIDIA", "title": "AI for Anomaly Detection" },
+  { "issuer": "NVIDIA", "title": "Generative AI with Diffusion Models" },
+  { "issuer": "DeepLearning.AI", "title": "LangChain for LLM Application Development" },
+  { "issuer": "AWS Academy", "title": "Cloud Foundations" }
+]
