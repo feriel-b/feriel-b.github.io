@@ -3,6 +3,8 @@ import projects from '../data/projects.json';
 import ProjectArt from '../components/ProjectArt.astro';
 import experience from '../data/experience.json';
 import certifications from '../data/certifications.json';
+import awards from '../data/awards.json';
+import AwardCarousel from '../components/AwardCarousel.astro';
 import '@fontsource/space-grotesk/500.css';
 import '@fontsource/space-grotesk/700.css';
 const timeline = [
@@ -46,6 +48,7 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
       <a href="#about">About</a>
       <a href="#path">Path</a>
       <a href="#experience">Experience</a>
+      <a href="#awards">Awards</a>
       <a href="#work">Work</a>
       <a href="#certs">Certifications</a>
       <a href="#contact">Contact</a>
@@ -128,6 +131,24 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
           </article>
         ))}
       </div>
+    </section>
+    <section aria-labelledby="awards" class="awards reveal">
+      <h2 id="awards">Awards</h2>
+      {awards.map((a) => (
+        <article class="award">
+          <div class="award-head">
+            <span class="medal" aria-hidden="true">2<sup>nd</sup></span>
+            <div>
+              {a.when && <p class="when">{a.when}</p>}
+              <h3>{a.title} <span class="org">· {a.event}</span></h3>
+              <p class="award-sub">{a.organisers} · Team project <strong>{a.project}</strong>{a.projectNative && <> (<span lang={a.projectNative.lang}>{a.projectNative.text}</span>)</>}</p>
+            </div>
+          </div>
+          {a.summary && <p class="award-text">{a.summary}</p>}
+          {a.tags.length > 0 && <ul class="stack">{a.tags.map((t) => <li>{t}</li>)}</ul>}
+          <AwardCarousel folder={a.photos} label={`${a.title}, ${a.event}`} captions={a.captions} />
+        </article>
+      ))}
     </section>
     <section aria-labelledby="work">
       <h2 id="work">Selected work</h2>
@@ -385,6 +406,19 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
     .certgrid .issuer { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--mut); font-weight:600; }
     @media (max-width:520px) { .topnav { top:8px; } .navlinks a { padding:7px 9px; font-size:13px; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+    .awards { margin-top:20px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:4px 24px 22px; backdrop-filter:blur(16px); box-shadow:0 10px 34px rgba(30,30,90,.14); }
+    .awards h2 { margin-top:18px; }
+    .award + .award { margin-top:24px; }
+    .award-head { display:flex; gap:16px; align-items:center; }
+    .award-head .when { margin:0 0 2px; font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--mut); font-weight:600; }
+    .award-head h3 { margin:0 0 2px; }
+    .award-head .org { color:#7b3fd8; }
+    .award-sub { margin:0; color:var(--mut); font-size:15px; }
+    .award-sub strong { color:var(--fg); }
+    .award-text { margin:14px 0 10px; max-width:46em; }
+    .award .stack { margin:0; }
+    .medal { flex:none; display:flex; align-items:center; justify-content:center; width:60px; height:60px; border-radius:50%; font:800 22px/1 'Space Grotesk', system-ui, sans-serif; color:#3a3f5c; background:radial-gradient(circle at 32% 28%,#ffffff 0%,#e3e6ee 38%,#aeb4c4 100%); border:3px solid #fff; box-shadow:0 6px 18px rgba(60,50,140,.25), inset 0 -3px 6px rgba(60,64,90,.25); }
+    .medal sup { font-size:11px; margin-left:1px; }
     .foot { padding-top:48px; padding-bottom:36px; color:var(--mut); font-size:14px; }
     @media (max-width:700px) { #scene { opacity:.3; } }
     @media (prefers-reduced-motion: reduce) { .cursor, .live, .wave path { animation:none; } .js .card.reveal.in:hover, .js .card.reveal.in.hit { transform:none; } .card { transition:none; } .card:hover, .card.hit { transform:none; } .js .reveal { opacity:1; transform:none; transition:none; } }

@@ -1,0 +1,111 @@
+---
+// Photo carousel for an award. Photos are read from src/assets/awards/<folder>/ at build time,
+// sorted by file name; captions (optional) come from src/data/awards.json, keyed by file name.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { folder: string; label: string; captions?: Record<string, string> }
+const { folder, label, captions = {} } = Astro.props;
+
+const all = import.meta.glob<{ default: ImageMetadata }>('/src/assets/awards/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { eager: true });
+const photos = Object.entries(all)
+  .filter(([path]) => path.startsWith(`/src/assets/awards/${folder}/`))
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+  .map(([path, mod], i) => {
+    const file = path.split('/').pop() as string;
+    return { img: mod.default, alt: captions[file] || `${label}, photo ${i + 1}`, caption: captions[file] || '' };
+  });
+
+// Placeholders show only in `npm run dev`, so the live site never shows empty frames.
+const placeholders = photos.length === 0 && import.meta.env.DEV ? [1, 2, 3] : [];
+const count = photos.length || placeholders.length;
+---
+{count > 0 && (
+  <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label={`${label} photos`}>
+    <div class="ctrack" tabindex="0" aria-live="polite">
+      {photos.map((p, i) => (
+        <figure class="cslide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`}>
+          <Image src={p.img} alt={p.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 92vw, 1000px" loading={i === 0 ? 'eager' : 'lazy'} />
+          {p.caption && <figcaption>{p.caption}</figcaption>}
+        </figure>
+      ))}
+      {placeholders.map((n) => (
+        <figure class="cslide placeholder" role="group" aria-roledescription="slide" aria-label={`${n} of ${count}`}>
+          <div>
+            <span class="ph-icon" aria-hidden="true">📷</span>
+            <strong>Photo {n}</strong>
+            <span>Drop images in <code>src/assets/awards/{folder}/</code></span>
+          </div>
+        </figure>
+      ))}
+    </div>
+    {count > 1 && (
+      <>
+        <button class="cnav prev" type="button" aria-label="Previous photo">‹</button>
+        <button class="cnav next" type="button" aria-label="Next photo">›</button>
+        <div class="cdots">
+          {Array.from({ length: count }, (_, i) => (
+            <button type="button" aria-label={`Go to photo ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>
+          ))}
+        </div>
+      </>
+    )}
+  </div>
+)}
+
+<script>
+  // Scroll-snap carousel: swipe/trackpad work natively; buttons, dots and arrow keys move one slide.
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.ctrack')!;
+    const slides = [...track.children] as HTMLElement[];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.cdots button')];
+    const prev = root.querySelector<HTMLButtonElement>('.prev');
+    const next = root.querySelector<HTMLButtonElement>('.next');
+    if (slides.length < 2) return;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i: number) => {
+      const n = (i + slides.length) % slides.length; // wrap around at both ends
+      track.scrollTo({ left: n * track.clientWidth, behavior: calm ? 'auto' : 'smooth' });
+    };
+    const sync = () => {
+      const c = current();
+      dots.forEach((d, i) => (i === c ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+    };
+    prev?.addEventListener('click', () => go(current() - 1));
+    next?.addEventListener('click', () => go(current() + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+    });
+    let t: number | undefined;
+    track.addEventListener('scroll', () => { clearTimeout(t); t = window.setTimeout(sync, 60); }, { passive: true });
+  });
+</script>
+
+<style>
+  .carousel { position:relative; margin-top:16px; }
+  .ctrack { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; border-radius:14px; scrollbar-width:none; background:rgba(22,25,58,.06); border:1px solid var(--line); }
+  .ctrack::-webkit-scrollbar { display:none; }
+  .ctrack:focus-visible { outline:2px solid var(--fg); outline-offset:3px; }
+  .cslide { position:relative; flex:0 0 100%; margin:0; scroll-snap-align:start; aspect-ratio:16/10; }
+  .cslide :global(img) { display:block; width:100%; height:100%; object-fit:cover; }
+  .cslide figcaption { position:absolute; left:12px; bottom:12px; right:12px; width:fit-content; max-width:calc(100% - 24px); padding:6px 12px; border-radius:10px; background:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.95); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font-size:14px; font-weight:600; }
+  .placeholder { display:grid; place-items:center; padding:16px; }
+  .placeholder > div { display:grid; gap:4px; justify-items:center; text-align:center; width:100%; height:100%; align-content:center; border:2px dashed rgba(123,63,216,.45); border-radius:10px; background:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 14px,rgba(243,238,252,.55) 14px 28px); color:var(--mut); }
+  .placeholder strong { color:var(--fg); font-size:18px; font-family:'Space Grotesk', system-ui, sans-serif; }
+  .placeholder code { font-size:13px; overflow-wrap:anywhere; background:var(--chip); padding:1px 6px; border-radius:6px; }
+  .ph-icon { font-size:30px; }
+  .cnav { position:absolute; top:calc(50% - 22px); transform:translateY(-50%); width:42px; height:42px; border-radius:50%; display:grid; place-items:center; font:700 26px/1 system-ui,sans-serif; color:var(--fg); cursor:pointer; background:rgba(255,255,255,.72); border:1px solid rgba(255,255,255,.95); box-shadow:0 6px 18px rgba(60,50,140,.2), inset 0 1px 0 #fff; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); transition:transform .15s, background .15s; }
+  .cnav:hover { background:#fff; transform:translateY(-50%) scale(1.06); }
+  .cnav:focus-visible { outline:2px solid var(--fg); outline-offset:2px; }
+  .prev { left:10px; } .next { right:10px; }
+  .cdots { display:flex; justify-content:center; gap:4px; margin-top:8px; }
+  .cdots button { width:24px; height:24px; padding:0; border:0; background:none; cursor:pointer; display:grid; place-items:center; }
+  .cdots button::before { content:''; width:9px; height:9px; border-radius:99px; background:rgba(22,25,58,.22); transition:width .2s, background .2s; }
+  .cdots button[aria-current]::before { width:22px; background:#7b3fd8; }
+  .cdots button:focus-visible { outline:2px solid var(--fg); outline-offset:1px; border-radius:6px; }
+  @media (max-width:520px) { .cnav { width:36px; height:36px; font-size:22px; } }
+  @media (prefers-reduced-motion: reduce) { .cnav, .cdots button::before { transition:none; } }
+</style>
