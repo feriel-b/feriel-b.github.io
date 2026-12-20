@@ -141,9 +141,11 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
             <div>
               {a.when && <p class="when">{a.when}</p>}
               <h3>{a.title} <span class="org">· {a.event}</span></h3>
-              <p class="award-sub">Team competition{a.summary && <> · {a.summary}</>}</p>
+              <p class="award-sub">{a.organisers} · Team project <strong>{a.project}</strong>{a.projectNative && <> (<span lang={a.projectNative.lang}>{a.projectNative.text}</span>)</>}</p>
             </div>
           </div>
+          {a.summary && <p class="award-text">{a.summary}</p>}
+          {a.tags.length > 0 && <ul class="stack">{a.tags.map((t) => <li>{t}</li>)}</ul>}
           <AwardCarousel folder={a.photos} label={`${a.title}, ${a.event}`} captions={a.captions} />
         </article>
       ))}
@@ -412,6 +414,9 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
     .award-head h3 { margin:0 0 2px; }
     .award-head .org { color:#7b3fd8; }
     .award-sub { margin:0; color:var(--mut); font-size:15px; }
+    .award-sub strong { color:var(--fg); }
+    .award-text { margin:14px 0 10px; max-width:46em; }
+    .award .stack { margin:0; }
     .medal { flex:none; display:flex; align-items:center; justify-content:center; width:60px; height:60px; border-radius:50%; font:800 22px/1 'Space Grotesk', system-ui, sans-serif; color:#3a3f5c; background:radial-gradient(circle at 32% 28%,#ffffff 0%,#e3e6ee 38%,#aeb4c4 100%); border:3px solid #fff; box-shadow:0 6px 18px rgba(60,50,140,.25), inset 0 -3px 6px rgba(60,64,90,.25); }
     .medal sup { font-size:11px; margin-left:1px; }
     .foot { padding-top:48px; padding-bottom:36px; color:var(--mut); font-size:14px; }

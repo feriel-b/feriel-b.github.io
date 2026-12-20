@@ -2,9 +2,13 @@
   {
     "id": "ey-dauphine-pnud",
     "title": "2nd place",
-    "event": "EY x Dauphine x PNUD",
+    "event": "AI for Inclusion Hackathon",
+    "organisers": "EY x Dauphine x PNUD",
     "when": "",
-    "summary": "",
+    "project": "RAFIK",
+    "projectNative": { "text": "رفيق", "lang": "ar" },
+    "summary": "A voice assistant that lets blind users book a taxi, find the right car and follow their ride by speaking Tunisian darija. Built as a team in three days, with four specialised agents and one rule: AI advises, deterministic rules make the safety-critical decisions.",
+    "tags": ["Speech-to-text", "Tunisian darija NLP", "Multi-agent", "Accessibility"],
     "photos": "ey-dauphine-pnud",
     "captions": {}
   }
