@@ -1,0 +1,37 @@
+{
+  "name": "Feriel Bouguecha",
+  "headline": "Master 2 · Data science & AI",
+  "status": "Looking for a Master 2 internship.",
+  "about": "Data science & AI engineer working on large language models, explainable AI and tabular machine learning. My master’s thesis compared small LLMs with tree-based models on tabular data and tested how faithful their explanations are. Internships at BIAT (anomaly detection, customer segmentation) and EY (SAS to Viya migration) add industry experience.",
+  "languages": ["French C2", "English C1", "German B1", "Spanish B1"],
+  "skills": [
+    { "group": "Languages", "items": ["Python", "R", "SQL", "SAS"] },
+    { "group": "ML & GenAI", "items": ["PyTorch", "TensorFlow", "HuggingFace", "LangChain", "RAG", "QLoRA"] },
+    { "group": "MLOps", "items": ["Docker", "Kubernetes", "MLflow", "CI/CD", "FastAPI"] },
+    { "group": "Data", "items": ["Spark", "PostgreSQL", "MongoDB", "FAISS", "Qdrant", "Power BI"] }
+  ],
+  "cvSkills": [
+    "GraphRAG", "AI agents", "prompt engineering", "multimodal models", "Transformers", "spaCy",
+    "Java", "C/C++", "C#", "PHP", "JavaScript", "Streamlit", "Symfony", "REST APIs", "Postman",
+    "Git", "Hive", "HDFS", "ElasticSearch", "Grafana", "Flask", "MySQL", "Oracle",
+    "CRISP-DM", "TDSP", "Agile", "feature engineering", "A/B testing", "model monitoring", "drift detection",
+    "lead scoring", "customer segmentation"
+  ],
+  "timeline": [
+    { "when": "Nov 2026", "what": "Graduated from ESPRIT", "note": "Engineering degree, Data Science. Highest honours: Mention Excellent, Félicitations du jury, 18/20." },
+    { "when": "Sep 2026", "what": "Started at Dauphine", "note": "" },
+    { "when": "Apr – Aug 2026", "what": "End-of-studies project (PFE)", "note": "Small LLMs vs tree-based models on tabular data, and how faithful their explanations are." },
+    { "when": "Oct 2025 – Sep 2026", "what": "Exchange year, Philipps-Universität Marburg", "note": "M.Sc. Data Science." },
+    { "when": "2022", "what": "Started at ESPRIT", "note": "Engineering cycle in Data Science. Ranked 1st in 4th year." },
+    { "when": "2020 – 2022", "what": "Preparatory cycle at EPFL", "note": "" }
+  ],
+  "moreWork": [
+    "Myocardial infarction complications: data-preparation mini project on the UCI heart-attack dataset (cleaning, scaling, feature selection with mutual information and chi-square, PCA).",
+    "Emotional speech with diffusion models: deep-learning notebooks on emotion detection and generation with the EmoDB and RAVDESS datasets (private repository)."
+  ],
+  "contact": {
+    "email": "feriel.bouguecha@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/feriel-bouguecha/",
+    "github": "https://github.com/feriel-b"
+  }
+}

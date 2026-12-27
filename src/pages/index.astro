@@ -4,17 +4,17 @@ import ProjectArt from '../components/ProjectArt.astro';
 import experience from '../data/experience.json';
 import certifications from '../data/certifications.json';
 import awards from '../data/awards.json';
+import profile from '../data/profile.json';
+import { CHAT_PROXY_URL } from '../config.js';
+import { buildEvidence } from '../scripts/match.js';
+import AskMe from '../components/AskMe.astro';
+import JobMatch from '../components/JobMatch.astro';
 import AwardCarousel from '../components/AwardCarousel.astro';
 import '@fontsource/space-grotesk/500.css';
 import '@fontsource/space-grotesk/700.css';
-const timeline = [
-  { when: 'Nov 2026', what: 'Graduated from ESPRIT', note: 'Engineering degree, Data Science. Highest honours: Mention Excellent, Félicitations du jury, 18/20.' },
-  { when: 'Sep 2026', what: 'Started at Dauphine', note: '' },
-  { when: 'Apr – Aug 2026', what: 'End-of-studies project (PFE)', note: 'Small LLMs vs tree-based models on tabular data, and how faithful their explanations are.' },
-  { when: 'Oct 2025 – Sep 2026', what: 'Exchange year, Philipps-Universität Marburg', note: 'M.Sc. Data Science.' },
-  { when: '2022', what: 'Started at ESPRIT', note: 'Engineering cycle in Data Science. Ranked 1st in 4th year.' },
-  { when: '2020 – 2022', what: 'Preparatory cycle at EPFL', note: '' },
-];
+const { timeline } = profile;
+const evidence = buildEvidence({ profile, projects, experience, certifications, awards });
+const chatUrl = import.meta.env.PUBLIC_CHAT_PROXY_URL || CHAT_PROXY_URL;
 const COLORS = ['#e23c64', '#2a5be0', '#0e9f78', '#d9921a', '#7b3fd8', '#1a8fd6', '#c2410c', '#4d7c0f', '#0e7490'];
 const site = 'https://feriel-b.github.io/';
 const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainability and MLOps projects.';
@@ -46,10 +46,12 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
     <a class="brand" href="#top" aria-label="Back to top">F<span>_</span></a>
     <div class="navlinks">
       <a href="#about">About</a>
+      {chatUrl && <a href="#ask">Ask</a>}
       <a href="#path">Path</a>
       <a href="#experience">Experience</a>
       <a href="#awards">Awards</a>
       <a href="#work">Work</a>
+      <a href="#match">Job match</a>
       <a href="#certs">Certifications</a>
       <a href="#contact">Contact</a>
     </div>
@@ -86,8 +88,8 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
       <div class="about-grid">
         <div>
           <p class="honours">ESPRIT engineering degree, Data Science · Graduated Nov 2026 with highest honours<br /><strong>Mention Excellent · Félicitations du jury · 18/20</strong></p>
-          <p>Data science &amp; AI engineer working on large language models, explainable AI and tabular machine learning. My master&rsquo;s thesis compared small LLMs with tree-based models on tabular data and tested how faithful their explanations are. Internships at BIAT (anomaly detection, customer segmentation) and EY (SAS to Viya migration) add industry experience.</p>
-          <p class="meta">French C2 · English C1 · German B1 · Spanish B1</p>
+          <p>{profile.about}</p>
+          <p class="meta">{profile.languages.join(' · ')}</p>
         </div>
         <div class="skills">
           <div class="cmd"><span class="prompt">$ skills --list</span>
@@ -100,13 +102,11 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
               <button class="w" data-tag="NLP">NLP</button>
             </span>
           </div>
-          <div><b>Languages</b><span>Python · R · SQL · SAS</span></div>
-          <div><b>ML &amp; GenAI</b><span>PyTorch · TensorFlow · HuggingFace · LangChain · RAG · QLoRA</span></div>
-          <div><b>MLOps</b><span>Docker · Kubernetes · MLflow · CI/CD · FastAPI</span></div>
-          <div><b>Data</b><span>Spark · PostgreSQL · MongoDB · FAISS · Qdrant · Power BI</span></div>
+          {profile.skills.map((s) => <div><b>{s.group}</b><span>{s.items.join(' · ')}</span></div>)}
         </div>
       </div>
     </section>
+    {chatUrl && <AskMe url={chatUrl} />}
     <section aria-labelledby="path" class="timeline reveal">
       <h2 id="path">Path</h2>
       <ol>
@@ -171,6 +171,7 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
         ))}
       </div>
     </section>
+    <JobMatch evidence={evidence} />
     <section aria-labelledby="certs" class="certs reveal">
       <h2 id="certs">Certifications</h2>
       <ul class="certgrid">
@@ -380,11 +381,11 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
     @media (max-width:760px) { .about-grid { grid-template-columns:1fr; } }
     .pill { display:inline-block; margin-left:8px; padding:1px 9px; border-radius:99px; background:rgba(77,124,15,.16); border:1px solid rgba(77,124,15,.45); color:#2f4a0a; font-weight:700; font-size:12px; }
     .more { margin-top:20px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:4px 22px 18px; backdrop-filter:blur(16px); } .more h2 { margin-top:16px; } .morelist { padding-left:20px; margin:0; } .morelist li { margin-bottom:10px; max-width:46em; }
-    .topnav { position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:20; display:flex; align-items:center; gap:6px; max-width:calc(100vw - 24px); padding:6px 8px; border-radius:16px; background:rgba(255,255,255,.62); border:1px solid rgba(255,255,255,.95); box-shadow:0 8px 26px rgba(60,50,140,.16), inset 0 1px 0 #fff; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    .topnav { position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:20; display:flex; align-items:center; gap:6px; width:max-content; max-width:calc(100vw - 24px); padding:6px 8px; border-radius:16px; background:rgba(255,255,255,.62); border:1px solid rgba(255,255,255,.95); box-shadow:0 8px 26px rgba(60,50,140,.16), inset 0 1px 0 #fff; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
     .topnav .brand { flex:none; display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:10px; background:var(--fg); color:#fff; text-decoration:none; font:800 16px 'Space Grotesk', system-ui, sans-serif; }
     .topnav .brand span { color:#c7b3e9; }
     .navlinks { display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; -webkit-mask-image:linear-gradient(to right,#000 88%,transparent); mask-image:linear-gradient(to right,#000 88%,transparent); padding-right:14px; }
-    @media (min-width:760px) { .navlinks { -webkit-mask-image:none; mask-image:none; padding-right:0; } }
+    @media (min-width:880px) { .navlinks { -webkit-mask-image:none; mask-image:none; padding-right:0; } }
     .navlinks::-webkit-scrollbar { display:none; }
     .navlinks a { flex:none; padding:7px 12px; border-radius:10px; color:var(--mut); text-decoration:none; font:600 13.5px system-ui,sans-serif; transition:background .15s, color .15s; }
     .navlinks a:hover { background:rgba(123,63,216,.1); color:var(--fg); }

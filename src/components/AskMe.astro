@@ -1,0 +1,91 @@
+---
+// Chat with an LLM that only sees /kb.txt. Calls go through the proxy in worker/, never straight to a provider.
+interface Props { url: string }
+const { url } = Astro.props;
+const starters = ['What did Feriel do at BIAT?', 'Which projects use RAG?', 'What was the master’s thesis about?'];
+---
+<section aria-labelledby="ask" class="ask panel reveal" data-chat-url={url}>
+  <h2 id="ask">Ask about me</h2>
+  <p class="sub">An AI assistant that answers from the content of this site only. It can still get things wrong, so check anything important with me.</p>
+  <div class="log" role="log" aria-live="polite" aria-label="Conversation" tabindex="0" hidden></div>
+  <div class="starters">{starters.map((q) => <button type="button" class="mchip">{q}</button>)}</div>
+  <form>
+    <label for="ask-input" class="vh">Your question</label>
+    <input id="ask-input" name="q" type="text" maxlength="500" autocomplete="off" placeholder="Ask in English or French" required />
+    <button type="submit" class="go">Ask</button>
+  </form>
+  <p class="fine">Questions are sent to a Cloudflare proxy and an AI provider (Groq or Cloudflare). Please don’t type personal or confidential information.</p>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.ask');
+  if (root) {
+    const url = root.dataset.chatUrl!;
+    const log = root.querySelector<HTMLElement>('.log')!;
+    const form = root.querySelector('form')!;
+    const input = root.querySelector('input')!;
+    const send = root.querySelector<HTMLButtonElement>('.go')!;
+    const starters = [...root.querySelectorAll<HTMLButtonElement>('.starters button')];
+    const history: { role: string; content: string }[] = [];
+    const ERRORS: Record<string, string> = {
+      rate_limited: 'That is a lot of questions at once. Please wait a minute and try again.',
+      busy: 'The free AI quota is used up for now. Please try again later, or email me instead.',
+    };
+
+    // textContent only: model output is never treated as HTML.
+    const bubble = (who: string, text: string) => {
+      const p = document.createElement('p');
+      p.className = `msg ${who}`;
+      p.textContent = text;
+      log.hidden = false;
+      log.append(p);
+      log.scrollTop = log.scrollHeight;
+      return p;
+    };
+
+    const ask = async (question: string) => {
+      const q = question.trim();
+      if (!q || send.disabled) return;
+      input.value = '';
+      [send, ...starters].forEach((b) => (b.disabled = true));
+      bubble('me', q);
+      const wait = bubble('bot wait', 'Thinking…');
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ messages: [...history.slice(-6), { role: 'user', content: q }] }),
+          signal: AbortSignal.timeout(45000),
+        });
+        const data = await res.json().catch(() => ({}));
+        wait.remove();
+        if (!res.ok || !data.answer) bubble('bot err', ERRORS[data.error] || 'The assistant is unavailable right now. You can email me instead.');
+        else {
+          bubble('bot', data.answer);
+          history.push({ role: 'user', content: q }, { role: 'assistant', content: data.answer });
+        }
+      } catch {
+        wait.remove();
+        bubble('bot err', 'The assistant could not be reached. You can email me instead.');
+      }
+      [send, ...starters].forEach((b) => (b.disabled = false));
+    };
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
+    starters.forEach((b) => b.addEventListener('click', () => ask(b.textContent!)));
+  }
+</script>
+
+<style is:global>
+  .ask .log { display:flex; flex-direction:column; gap:10px; max-height:380px; overflow-y:auto; margin:0 0 14px; padding:14px; border-radius:14px; background:rgba(255,255,255,.5); border:1px solid var(--line); }
+  .ask .log[hidden] { display:none; }
+  .ask .msg { margin:0; padding:9px 14px; border-radius:14px; max-width:min(85%,44em); white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; }
+  .ask .me { align-self:flex-end; background:var(--fg); color:#fff; border-bottom-right-radius:4px; }
+  .ask .bot { align-self:flex-start; background:#fff; border:1px solid var(--line); border-bottom-left-radius:4px; }
+  .ask .wait { color:var(--mut); font-style:italic; }
+  .ask .err { border-left:4px solid #b3261e; }
+  .ask .starters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .ask .mchip:disabled { opacity:.5; cursor:default; }
+  .ask form { display:flex; gap:10px; }
+  .ask input { flex:1; min-width:0; font:inherit; color:var(--fg); padding:10px 14px; border-radius:12px; border:1px solid rgba(30,30,90,.45); background:#fff; }
+</style>
