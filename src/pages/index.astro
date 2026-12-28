@@ -16,7 +16,10 @@ import '@fontsource/space-grotesk/700.css';
 const { timeline } = profile;
 const evidence = buildEvidence({ profile, projects, experience, certifications, awards });
 const chatUrl = import.meta.env.PUBLIC_CHAT_PROXY_URL || CHAT_PROXY_URL;
-const COLORS = ['#e23c64', '#a21caf', '#2a5be0', '#0e9f78', '#d9921a', '#7b3fd8', '#1a8fd6', '#c2410c', '#4d7c0f', '#0e7490'];
+const COLORS = ['#e23c64', '#a21caf', '#2a5be0', '#0e7490', '#0e9f78', '#d9921a', '#7b3fd8', '#1a8fd6', '#c2410c', '#4d7c0f'];
+// Featured projects come first in projects.json, so card order, cluster colours and cluster positions line up.
+const cards = projects.map((p, i) => ({ p, color: COLORS[i % COLORS.length] }));
+const groups = [cards.filter((c) => c.p.featured), cards.filter((c) => !c.p.featured)];
 const site = 'https://feriel-b.github.io/';
 const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainability and MLOps projects.';
 ---
@@ -152,15 +155,18 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
     </section>
     <section aria-labelledby="work">
       <h2 id="work">Selected work</h2>
-      <div class="grid">
-        {projects.map((p, i) => (
+      {groups.map((group, g) => (<>
+      {g === 1 && <a class="invite reveal" href="#match"><strong>Recruiting?</strong> Paste your job description and see which skills my work covers. <span>Open Job match ↓</span></a>}
+      {g === 1 && <h3 class="more-title">More projects</h3>}
+      <div class:list={['grid', { featured: g === 0 }]}>
+        {group.map(({ p, color }) => (
           <article class="card reveal" data-id={p.id} data-name={p.short} data-tags={p.tags.join('|')}>
-            <ProjectArt id={p.id} color={COLORS[i % COLORS.length]} />
+            <ProjectArt id={p.id} color={color} />
             <p class="kind">{p.context}{p.status && <span class="pill">{p.status}</span>}</p>
             <h3>{p.title}</h3>
             <p class="pitch">{p.pitch}</p>
             {p.stack.length > 0 && <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>}
-            {p.result && <ResultChart result={p.result} color={COLORS[i % COLORS.length]} />}
+            {p.result && <ResultChart result={p.result} color={color} />}
             <details>
               <summary>{p.status ? "What it covers" : p.summary || "What I did"}</summary>
               {p.role && <p class="role"><strong>Role:</strong> {p.role}</p>}
@@ -171,6 +177,7 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
           </article>
         ))}
       </div>
+      </>))}
     </section>
     <JobMatch evidence={evidence} />
     <section aria-labelledby="certs" class="certs reveal">
@@ -312,6 +319,10 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
     .contact a { font-weight:600; }
     h2 { font-size:22px; margin:36px 0 14px; }
     .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr)); }
+    .grid.featured { gap:20px; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); }
+    .featured .card { padding:26px 28px; } .featured .art { height:84px; margin:0 0 14px; } .featured h3 { font-size:24px; } .featured .pitch { font-size:17px; }
+    .more-title { margin:30px 0 14px; }
+    .invite { display:block; margin-top:20px; padding:14px 20px; border-radius:14px; background:var(--card); border:1px solid var(--line); color:var(--fg); text-decoration:none; } .invite span { font-weight:600; color:var(--acc); white-space:nowrap; } .invite:hover { background:#fff; } .invite:focus-visible { outline:2px solid var(--fg); outline-offset:3px; }
     .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; backdrop-filter:blur(16px);
       box-shadow:0 10px 34px rgba(30,30,90,.14); transition:transform .25s, opacity .25s, box-shadow .25s, background .25s; }
     .card:hover, .card.hit { transform:translateY(-4px); background:rgba(255,255,255,.72); box-shadow:0 16px 44px rgba(30,30,90,.22); }

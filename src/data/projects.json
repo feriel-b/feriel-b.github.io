@@ -1,6 +1,7 @@
 [
   {
     "id": "llm-tabular",
+    "featured": true,
     "title": "Can an LLM explain its own tabular predictions?",
     "pitch": "QLoRA fine-tuned LLMs that classify table rows, then tested whether their explanations are faithful.",
     "context": "End-of-studies project (PFE), 2026",
@@ -42,6 +43,7 @@
   },
   {
     "id": "rafik",
+    "featured": true,
     "short": "RAFIK",
     "title": "RAFIK: booking a taxi by voice, in Tunisian darija",
     "pitch": "A voice assistant that lets blind users book a taxi, find the right car and follow their ride by speaking.",
@@ -74,6 +76,7 @@
   },
   {
     "id": "due-diligence",
+    "featured": true,
     "title": "AI due diligence for crypto funds",
     "pitch": "A RAG platform that turns crypto-project documents into investor-ready due-diligence answers and reports.",
     "context": "Team project, ESPRIT, Jan–May 2025",
@@ -111,6 +114,31 @@
       }
     ],
     "short": "Due Diligence RAG"
+  },
+  {
+    "id": "meuse",
+    "featured": true,
+    "short": "Meuse data quality",
+    "title": "One traceable dataset for the Meuse river, from three countries",
+    "pitch": "41 open hydrometric files from France, Wallonia and the Netherlands, never designed to be combined, integrated into one traceable dataset of 77,253 measurements.",
+    "context": "M2 Data Quality team project, Paris Dauphine–PSL",
+    "kind": "Team project",
+    "tags": [
+      "Data quality",
+      "Data engineering"
+    ],
+    "stack": [],
+    "role": "",
+    "summary": "What we did",
+    "did": [
+      "Profiled the three agencies' data and flattened their schemas to reconcile three incompatible formats into one model.",
+      "Harmonised timestamps to UTC and measurements to SI units, writing every judgment down as a testable assumption.",
+      "Matched the same physical gauge across the three registers (record linkage) with haversine distance and Jaro–Winkler name similarity, scored against 670 hand-labelled pairs with precision, recall and Cohen's κ.",
+      "Wrote 13 validation rules, local and global, to tell genuine errors apart from legitimate exceptions. Result: zero data repairs and one corrected assumption.",
+      "Filled gaps by linear interpolation and benchmarked it against a regression model on held-out (\"hidden\") values.",
+      "Logged every transformation with SHA-256 provenance, so any figure can be traced back to its raw source."
+    ],
+    "links": []
   },
   {
     "id": "hiremind",
@@ -298,30 +326,6 @@
       "Removes bridges and measures how many urban–forest connections that cuts.",
       "Trains a GCN and an MLP to predict forest road density on a held-out part of the map.",
       "Final output: an executed notebook and an interactive qgis2web map."
-    ],
-    "links": []
-  },
-  {
-    "id": "meuse",
-    "short": "Meuse data quality",
-    "title": "One traceable dataset for the Meuse river, from three countries",
-    "pitch": "41 open hydrometric files from France, Wallonia and the Netherlands, never designed to be combined, integrated into one traceable dataset of 77,253 measurements.",
-    "context": "M2 Data Quality team project, Paris Dauphine–PSL",
-    "kind": "Team project",
-    "tags": [
-      "Data quality",
-      "Data engineering"
-    ],
-    "stack": [],
-    "role": "",
-    "summary": "What we did",
-    "did": [
-      "Profiled the three agencies' data and flattened their schemas to reconcile three incompatible formats into one model.",
-      "Harmonised timestamps to UTC and measurements to SI units, writing every judgment down as a testable assumption.",
-      "Matched the same physical gauge across the three registers (record linkage) with haversine distance and Jaro–Winkler name similarity, scored against 670 hand-labelled pairs with precision, recall and Cohen's κ.",
-      "Wrote 13 validation rules, local and global, to tell genuine errors apart from legitimate exceptions. Result: zero data repairs and one corrected assumption.",
-      "Filled gaps by linear interpolation and benchmarked it against a regression model on held-out (\"hidden\") values.",
-      "Logged every transformation with SHA-256 provenance, so any figure can be traced back to its raw source."
     ],
     "links": []
   }
