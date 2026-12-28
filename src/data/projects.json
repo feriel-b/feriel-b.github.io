@@ -31,6 +31,38 @@
     "short": "LLM on tabular data"
   },
   {
+    "id": "rafik",
+    "short": "RAFIK",
+    "title": "RAFIK: booking a taxi by voice, in Tunisian darija",
+    "pitch": "A voice assistant that lets blind users book a taxi, find the right car and follow their ride by speaking.",
+    "context": "2nd place, AI for Inclusion Hackathon (EY x Dauphine x PNUD), Dec 2026",
+    "kind": "Team project",
+    "tags": [
+      "NLP",
+      "AI agents",
+      "Accessibility"
+    ],
+    "stack": [
+      "Speech-to-text",
+      "Tunisian darija NLP",
+      "Multi-agent"
+    ],
+    "role": "",
+    "summary": "What we did",
+    "did": [
+      "Built a voice assistant for the whole trip: booking the taxi, finding the right car and following the ride.",
+      "Split the work between four specialised agents.",
+      "Kept one rule: AI advises, deterministic rules make the safety-critical decisions.",
+      "Built it as a team in three days."
+    ],
+    "links": [
+      {
+        "label": "Award and photos",
+        "url": "#awards"
+      }
+    ]
+  },
+  {
     "id": "due-diligence",
     "title": "AI due diligence for crypto funds",
     "pitch": "A RAG platform that turns crypto-project documents into investor-ready due-diligence answers and reports.",
