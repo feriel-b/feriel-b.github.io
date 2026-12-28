@@ -44,6 +44,7 @@
   {
     "id": "rafik",
     "featured": true,
+    "open": true,
     "short": "RAFIK",
     "title": "RAFIK: booking a taxi by voice, in Tunisian darija",
     "pitch": "A voice assistant that lets blind users book a taxi, find the right car and follow their ride by speaking.",

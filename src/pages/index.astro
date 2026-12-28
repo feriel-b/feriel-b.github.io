@@ -167,7 +167,7 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
             <p class="pitch">{p.pitch}</p>
             {p.stack.length > 0 && <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>}
             {p.result && <ResultChart result={p.result} color={color} />}
-            <details>
+            <details open={p.open}>
               <summary>{p.status ? "What it covers" : p.summary || "What I did"}</summary>
               {p.role && <p class="role"><strong>Role:</strong> {p.role}</p>}
               <ul>{p.did.map((d) => <li>{d}</li>)}</ul>
