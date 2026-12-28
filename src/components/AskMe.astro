@@ -4,22 +4,34 @@ interface Props { url: string }
 const { url } = Astro.props;
 const starters = ['What did Feriel do at BIAT?', 'Which projects use RAG?', 'What was the master’s thesis about?'];
 ---
-<section aria-labelledby="ask" class="ask panel reveal" data-chat-url={url}>
-  <h2 id="ask">Ask about me</h2>
-  <p class="sub">An AI assistant that answers from the content of this site only. It can still get things wrong, so check anything important with me.</p>
-  <div class="log" role="log" aria-live="polite" aria-label="Conversation" tabindex="0" hidden></div>
+<div class="ask" data-chat-url={url}>
+  <button type="button" class="ask-open" aria-expanded="false" aria-controls="ask-box" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H10l-4.5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    Ask about me
+  </button>
+<div id="ask-box" class="ask-box" role="dialog" aria-labelledby="ask-title" hidden>
+  <div class="ask-head">
+    <h2 id="ask-title">Ask about me</h2>
+    <button type="button" class="ask-close" aria-label="Close chat">×</button>
+  </div>
+  <div class="log" role="log" aria-live="polite" aria-label="Conversation" tabindex="0">
+    <p class="msg bot">Hi! I’m an AI assistant. I answer from the content of this site only, and I can get things wrong, so check anything important with Feriel.</p>
+  </div>
   <div class="starters">{starters.map((q) => <button type="button" class="mchip">{q}</button>)}</div>
   <form>
     <label for="ask-input" class="vh">Your question</label>
     <input id="ask-input" name="q" type="text" maxlength="500" autocomplete="off" placeholder="Ask in English or French" required />
     <button type="submit" class="go">Ask</button>
   </form>
-  <p class="fine">Questions are sent to a Cloudflare proxy and an AI provider (Groq or Cloudflare). Please don’t type personal or confidential information.</p>
-</section>
+  <p class="fine">Questions go to an AI provider (Groq or Cloudflare). Please don’t type personal or confidential information.</p>
+</div>
+</div>
 
 <script>
   const root = document.querySelector<HTMLElement>('.ask');
   if (root) {
+    const box = root.querySelector<HTMLElement>('.ask-box')!;
+    const opener = root.querySelector<HTMLButtonElement>('.ask-open')!;
     const url = root.dataset.chatUrl!;
     const log = root.querySelector<HTMLElement>('.log')!;
     const form = root.querySelector('form')!;
@@ -32,12 +44,23 @@ const starters = ['What did Feriel do at BIAT?', 'Which projects use RAG?', 'Wha
       busy: 'The free AI quota is used up for now. Please try again later, or email me instead.',
     };
 
+    // The button is hidden in the HTML because it needs this script to work.
+    opener.hidden = false;
+    const toggle = (open: boolean) => {
+      box.hidden = !open;
+      opener.hidden = open;
+      opener.setAttribute('aria-expanded', String(open));
+      (open ? input : opener).focus();
+    };
+    opener.addEventListener('click', () => toggle(true));
+    root.querySelector('.ask-close')!.addEventListener('click', () => toggle(false));
+    box.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+
     // textContent only: model output is never treated as HTML.
     const bubble = (who: string, text: string) => {
       const p = document.createElement('p');
       p.className = `msg ${who}`;
       p.textContent = text;
-      log.hidden = false;
       log.append(p);
       log.scrollTop = log.scrollHeight;
       return p;
@@ -47,6 +70,7 @@ const starters = ['What did Feriel do at BIAT?', 'Which projects use RAG?', 'Wha
       const q = question.trim();
       if (!q || send.disabled) return;
       input.value = '';
+      root.classList.add('asked');
       [send, ...starters].forEach((b) => (b.disabled = true));
       bubble('me', q);
       const wait = bubble('bot wait', 'Thinking…');
@@ -77,15 +101,32 @@ const starters = ['What did Feriel do at BIAT?', 'Which projects use RAG?', 'Wha
 </script>
 
 <style is:global>
-  .ask .log { display:flex; flex-direction:column; gap:10px; max-height:380px; overflow-y:auto; margin:0 0 14px; padding:14px; border-radius:14px; background:rgba(255,255,255,.5); border:1px solid var(--line); }
-  .ask .log[hidden] { display:none; }
-  .ask .msg { margin:0; padding:9px 14px; border-radius:14px; max-width:min(85%,44em); white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; }
+  .ask-open, .ask-box { position:fixed; right:max(20px,env(safe-area-inset-right)); bottom:max(20px,env(safe-area-inset-bottom)); z-index:30; }
+  .ask [hidden] { display:none; }
+  .ask-open { display:inline-flex; align-items:center; gap:10px; padding:13px 20px; border:0; border-radius:16px; background:var(--fg); color:#fff; font:700 15px system-ui,sans-serif; cursor:pointer; box-shadow:0 10px 30px rgba(22,25,58,.35); transition:transform .15s, box-shadow .15s; }
+  .ask-open:hover { transform:translateY(-3px); box-shadow:0 16px 36px rgba(22,25,58,.42); }
+  .ask-box { display:flex; flex-direction:column; width:min(390px,calc(100vw - 24px)); height:min(560px,calc(100dvh - 96px)); border-radius:18px; overflow:hidden; background:#faf7ff; border:1px solid var(--line); box-shadow:0 20px 60px rgba(30,30,90,.35); animation:ask-in .2s ease-out; }
+  @keyframes ask-in { from { opacity:0; transform:translateY(14px); } }
+  .ask-head { display:flex; align-items:center; justify-content:space-between; padding:10px 10px 10px 18px; background:var(--fg); color:#fff; }
+  .ask-head h2 { margin:0; font-size:17px; }
+  .ask-close { width:36px; height:36px; border:0; border-radius:10px; background:none; color:#fff; font:400 26px/1 system-ui,sans-serif; cursor:pointer; }
+  .ask-close:hover { background:rgba(255,255,255,.15); }
+  .ask .log { flex:1; min-height:0; display:flex; flex-direction:column; gap:10px; overflow-y:auto; overscroll-behavior:contain; padding:14px; }
+  .ask .msg { margin:0; padding:9px 14px; border-radius:14px; max-width:88%; white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; }
   .ask .me { align-self:flex-end; background:var(--fg); color:#fff; border-bottom-right-radius:4px; }
   .ask .bot { align-self:flex-start; background:#fff; border:1px solid var(--line); border-bottom-left-radius:4px; }
   .ask .wait { color:var(--mut); font-style:italic; }
   .ask .err { border-left:4px solid #b3261e; }
-  .ask .starters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
-  .ask .mchip:disabled { opacity:.5; cursor:default; }
-  .ask form { display:flex; gap:10px; }
+  .ask .starters { display:flex; flex-wrap:wrap; gap:6px; padding:0 14px 10px; }
+  .ask.asked .starters { display:none; }
+  .ask form { display:flex; gap:8px; padding:0 14px; }
   .ask input { flex:1; min-width:0; font:inherit; color:var(--fg); padding:10px 14px; border-radius:12px; border:1px solid rgba(30,30,90,.45); background:#fff; }
+  .ask .go { font:700 14px system-ui,sans-serif; color:#fff; background:var(--fg); border:0; border-radius:12px; padding:11px 18px; cursor:pointer; }
+  .ask :is(.go, .mchip):disabled { opacity:.55; cursor:default; }
+  .ask :is(button, input, .log):focus-visible { outline:2px solid #7b3fd8; outline-offset:2px; }
+  .ask .ask-close:focus-visible { outline-color:#fff; outline-offset:-3px; }
+  .ask .log:focus-visible { outline-offset:-3px; }
+  .ask .fine { margin:8px 14px 12px; font-size:12px; line-height:1.4; color:var(--mut); }
+  @media (max-width:520px) { .ask-open, .ask-box { right:12px; bottom:12px; } }
+  @media (prefers-reduced-motion: reduce) { .ask-box { animation:none; } .ask-open, .ask-open:hover { transition:none; transform:none; } }
 </style>
