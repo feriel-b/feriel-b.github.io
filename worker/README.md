@@ -44,7 +44,7 @@ Edit `src/config.js` on GitHub, put the address from step 1 between the quotes, 
 export const CHAT_PROXY_URL = 'https://portfolio-chat.YOUR-NAME.workers.dev';
 ```
 
-The section and its menu link appear once the site has redeployed. To turn the chat off, empty the
+The "Ask about me" button appears at the bottom right once the site has redeployed. To turn the chat off, empty the
 quotes again.
 
 ## Limits

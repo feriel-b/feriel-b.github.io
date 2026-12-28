@@ -46,7 +46,6 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
     <a class="brand" href="#top" aria-label="Back to top">F<span>_</span></a>
     <div class="navlinks">
       <a href="#about">About</a>
-      {chatUrl && <a href="#ask">Ask</a>}
       <a href="#path">Path</a>
       <a href="#experience">Experience</a>
       <a href="#awards">Awards</a>
@@ -106,7 +105,6 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
         </div>
       </div>
     </section>
-    {chatUrl && <AskMe url={chatUrl} />}
     <section aria-labelledby="path" class="timeline reveal">
       <h2 id="path">Path</h2>
       <ol>
@@ -194,6 +192,8 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
       <p class="contact"><a href="https://www.linkedin.com/in/feriel-bouguecha/">LinkedIn</a> · <a href="https://github.com/feriel-b">GitHub</a> · <a href="mailto:feriel.bouguecha@gmail.com">feriel.bouguecha@gmail.com</a></p>
     </section>
   </main>
+
+  {chatUrl && <AskMe url={chatUrl} />}
 
   <footer class="wrap foot">© {new Date().getFullYear()} Feriel Bouguecha</footer>
 
