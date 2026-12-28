@@ -30,14 +30,14 @@
     "note": "Code is in a private repository.",
     "short": "LLM on tabular data",
     "result": {
-      "finding": "In the main test, SHAP found features the model relied on. The model's own explanations did no better than random.",
+      "finding": "SHAP found features the model relied on. The model's own explanations were not clearly better than random.",
       "axis": "Extra drop in the model's confidence when the chosen features are hidden, compared with hiding random ones",
       "rows": [
-        { "label": "SHAP", "value": 0.09, "low": 0.071, "high": 0.112 },
-        { "label": "Self-explanation", "value": 0.002, "low": -0.007, "high": 0.011 },
-        { "label": "AttnLRP", "value": -0.012, "low": -0.02, "high": -0.004 }
+        { "label": "SHAP", "value": 0.162, "low": 0.131, "high": 0.195 },
+        { "label": "AttnLRP", "value": 0.047, "low": 0.019, "high": 0.081 },
+        { "label": "Self-explanation", "value": 0.028, "low": -0.0003, "high": 0.062 }
       ],
-      "note": "Fine-tuned Qwen2.5-3B, Adult dataset, 50 rows, 95% intervals. SHAP uses the same masking as the test, which favours it, and AttnLRP failed its conservation check. In a second test that deletes features instead of masking them, self-explanations did beat random."
+      "note": "Fine-tuned Qwen2.5-3B, Adult dataset, 100 rows, 95% intervals. SHAP uses the same masking as the test, which favours it. AttnLRP failed its conservation check, and the model was already over 99% confident on 61 rows."
     }
   },
   {
