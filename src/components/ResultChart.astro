@@ -1,0 +1,39 @@
+---
+// One published result inside a project card: a dot with its 95% interval per row, on a shared axis with a zero line.
+interface Row { label: string; value: number; low: number; high: number }
+interface Props { result: { finding: string; axis: string; rows: Row[]; note: string }; color: string }
+const { result, color } = Astro.props;
+const lo = Math.min(0, ...result.rows.map((r) => r.low)), hi = Math.max(0, ...result.rows.map((r) => r.high));
+const pos = (v: number) => `${(2 + ((v - lo) / (hi - lo)) * 96).toFixed(2)}%`;
+const fmt = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(3);
+---
+<figure class="result" style={`--c:${color}`}>
+  <p class="finding">{result.finding}</p>
+  <ul>
+    {result.rows.map((r) => (
+      <li title={`${r.label}: ${fmt(r.value)}, 95% interval ${fmt(r.low)} to ${fmt(r.high)}`}>
+        <span>{r.label}</span>
+        <span class="plot" aria-hidden="true">
+          <i class="zero" style={`left:${pos(0)}`}></i>
+          <i class="ci" style={`left:${pos(r.low)};right:calc(100% - ${pos(r.high)})`}></i>
+          <i class="dot" style={`left:${pos(r.value)}`}></i>
+        </span>
+        <span class="val">{fmt(r.value)}</span>
+      </li>
+    ))}
+  </ul>
+  <figcaption>{result.axis}. The line marks zero, the same as random. {result.note}</figcaption>
+</figure>
+<style>
+  .result { margin:0 0 14px; padding:12px 0 0; border-top:1px solid var(--line); }
+  .finding { margin:0 0 8px; font-weight:600; font-size:14.5px; line-height:1.4; }
+  ul { list-style:none; margin:0; padding:0; }
+  li { display:grid; grid-template-columns:104px 1fr 50px; gap:8px; align-items:center; font-size:13px; min-height:26px; }
+  .plot { position:relative; height:26px; }
+  .plot i { position:absolute; top:50%; }
+  .zero { top:0 !important; width:1px; height:100%; background:rgba(22,25,58,.4); }
+  .ci { height:2px; margin-top:-1px; background:var(--c); }
+  .dot { width:10px; height:10px; margin:-5px 0 0 -5px; border-radius:50%; background:var(--c); box-shadow:0 0 0 2px #fff; }
+  .val { text-align:right; font-variant-numeric:tabular-nums; }
+  figcaption { margin-top:8px; font-size:12px; line-height:1.45; color:var(--mut); }
+</style>

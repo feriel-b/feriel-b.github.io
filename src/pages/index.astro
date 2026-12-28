@@ -8,6 +8,7 @@ import profile from '../data/profile.json';
 import { CHAT_PROXY_URL } from '../config.js';
 import { buildEvidence } from '../scripts/match.js';
 import AskMe from '../components/AskMe.astro';
+import ResultChart from '../components/ResultChart.astro';
 import JobMatch from '../components/JobMatch.astro';
 import AwardCarousel from '../components/AwardCarousel.astro';
 import '@fontsource/space-grotesk/500.css';
@@ -59,13 +60,13 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
   <header class="wrap hero" id="top">
     <p class="eyebrow">~/portfolio $ whoami</p>
     <h1>Feriel_<br />Bouguecha<span class="cursor" aria-hidden="true"></span></h1>
-    <p class="role">Master 2 · Data science &amp; AI · Paris Dauphine–PSL</p>
+    <p class="role">Master 2 AIDA · Data science &amp; AI · Paris Dauphine–PSL</p>
     <p class="tagline">
       Making <button class="w" data-tag="LLM">LLMs</button> and
       <button class="w" data-tag="Tabular ML">ML models</button> explain themselves, then checking the explanations are
       <button class="w" data-tag="XAI">faithful</button>.
     </p>
-    <p class="lead">Looking for a Master 2 internship. Hover or tap a highlighted word to see the projects behind it.</p>
+    <p class="lead">{profile.status} Hover or tap a highlighted word to see the projects behind it.</p>
     <p id="matches" class="matches" aria-live="polite"></p>
     <div class="pills">
       <a class="hpill" href="https://www.linkedin.com/in/feriel-bouguecha/"><i class="ico" style="background:#0a66c2" aria-hidden="true">in</i>LinkedIn</a>
@@ -77,7 +78,7 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
       <a class="badge" href="#work"><span>Projects</span><b style="background:#7b3fd8" data-count={projects.length}>{projects.length}</b></a>
       <span class="badge"><span>Degree</span><b style="background:#2a5be0"><span data-count="18">18</span>/20</b></span>
       <a class="badge" href="#awards"><span>Hackathon</span><b style="background:#a21caf">2nd place · RAFIK</b></a>
-      <span class="badge"><span><i class="live" aria-hidden="true"></i>Status</span><b style="background:#0e9f78">open to M2 internship</b></span>
+      <span class="badge"><span><i class="live" aria-hidden="true"></i>Status</span><b style="background:#0e9f78">6 months from Feb/Mar 2027</b></span>
     </div>
     <svg class="wave" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0,60.0 L20,61.9 L40,63.8 L60,65.7 L80,67.5 L100,69.3 L120,71.0 L140,72.6 L160,74.1 L180,75.6 L200,76.9 L220,78.0 L240,79.1 L260,79.9 L280,80.7 L300,81.3 L320,81.7 L340,81.9 L360,82.0 L380,81.9 L400,81.7 L420,81.3 L440,80.7 L460,79.9 L480,79.1 L500,78.0 L520,76.9 L540,75.6 L560,74.1 L580,72.6 L600,71.0 L620,69.3 L640,67.5 L660,65.7 L680,63.8 L700,61.9 L720,60.0 L740,58.1 L760,56.2 L780,54.3 L800,52.5 L820,50.7 L840,49.0 L860,47.4 L880,45.9 L900,44.4 L920,43.1 L940,42.0 L960,40.9 L980,40.1 L1000,39.3 L1020,38.7 L1040,38.3 L1060,38.1 L1080,38.0 L1100,38.1 L1120,38.3 L1140,38.7 L1160,39.3 L1180,40.1 L1200,40.9 L1220,42.0 L1240,43.1 L1260,44.4 L1280,45.9 L1300,47.4 L1320,49.0 L1340,50.7 L1360,52.5 L1380,54.3 L1400,56.2 L1420,58.1 L1440,60.0 L1460,61.9 L1480,63.8 L1500,65.7 L1520,67.5 L1540,69.3 L1560,71.0 L1580,72.6 L1600,74.1 L1620,75.6 L1640,76.9 L1660,78.0 L1680,79.1 L1700,79.9 L1720,80.7 L1740,81.3 L1760,81.7 L1780,81.9 L1800,82.0 L1820,81.9 L1840,81.7 L1860,81.3 L1880,80.7 L1900,79.9 L1920,79.1 L1940,78.0 L1960,76.9 L1980,75.6 L2000,74.1 L2020,72.6 L2040,71.0 L2060,69.3 L2080,67.5 L2100,65.7 L2120,63.8 L2140,61.9 L2160,60.0 L2180,58.1 L2200,56.2 L2220,54.3 L2240,52.5 L2260,50.7 L2280,49.0 L2300,47.4 L2320,45.9 L2340,44.4 L2360,43.1 L2380,42.0 L2400,40.9 L2420,40.1 L2440,39.3 L2460,38.7 L2480,38.3 L2500,38.1 L2520,38.0 L2540,38.1 L2560,38.3 L2580,38.7 L2600,39.3 L2620,40.1 L2640,40.9 L2660,42.0 L2680,43.1 L2700,44.4 L2720,45.9 L2740,47.4 L2760,49.0 L2780,50.7 L2800,52.5 L2820,54.3 L2840,56.2 L2860,58.1 L2880,60.0 V150 H0Z"/><path class="w2" d="M0,105.7 L20,106.0 L40,105.7 L60,104.9 L80,103.6 L100,101.7 L120,99.5 L140,96.9 L160,94.1 L180,91.1 L200,87.9 L220,84.8 L240,81.8 L260,78.9 L280,76.4 L300,74.2 L320,72.4 L340,71.1 L360,70.3 L380,70.0 L400,70.3 L420,71.1 L440,72.4 L460,74.3 L480,76.5 L500,79.1 L520,81.9 L540,84.9 L560,88.1 L580,91.2 L600,94.2 L620,97.1 L640,99.6 L660,101.8 L680,103.6 L700,104.9 L720,105.7 L740,106.0 L760,105.7 L780,104.9 L800,103.6 L820,101.7 L840,99.5 L860,96.9 L880,94.1 L900,91.1 L920,87.9 L940,84.8 L960,81.8 L980,78.9 L1000,76.4 L1020,74.2 L1040,72.4 L1060,71.1 L1080,70.3 L1100,70.0 L1120,70.3 L1140,71.1 L1160,72.4 L1180,74.3 L1200,76.5 L1220,79.1 L1240,81.9 L1260,84.9 L1280,88.1 L1300,91.2 L1320,94.2 L1340,97.1 L1360,99.6 L1380,101.8 L1400,103.6 L1420,104.9 L1440,105.7 L1460,106.0 L1480,105.7 L1500,104.9 L1520,103.6 L1540,101.7 L1560,99.5 L1580,96.9 L1600,94.1 L1620,91.1 L1640,87.9 L1660,84.8 L1680,81.8 L1700,78.9 L1720,76.4 L1740,74.2 L1760,72.4 L1780,71.1 L1800,70.3 L1820,70.0 L1840,70.3 L1860,71.1 L1880,72.4 L1900,74.3 L1920,76.5 L1940,79.1 L1960,81.9 L1980,84.9 L2000,88.1 L2020,91.2 L2040,94.2 L2060,97.1 L2080,99.6 L2100,101.8 L2120,103.6 L2140,104.9 L2160,105.7 L2180,106.0 L2200,105.7 L2220,104.9 L2240,103.6 L2260,101.7 L2280,99.5 L2300,96.9 L2320,94.1 L2340,91.1 L2360,87.9 L2380,84.8 L2400,81.8 L2420,78.9 L2440,76.4 L2460,74.2 L2480,72.4 L2500,71.1 L2520,70.3 L2540,70.0 L2560,70.3 L2580,71.1 L2600,72.4 L2620,74.3 L2640,76.5 L2660,79.1 L2680,81.9 L2700,84.9 L2720,88.1 L2740,91.2 L2760,94.2 L2780,97.1 L2800,99.6 L2820,101.8 L2840,103.6 L2860,104.9 L2880,105.7 V150 H0Z"/></svg>
   </header>
@@ -159,6 +160,7 @@ const desc = 'Feriel Bouguecha, Master 2 data science & AI: LLMs, RAG, explainab
             <h3>{p.title}</h3>
             <p class="pitch">{p.pitch}</p>
             {p.stack.length > 0 && <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>}
+            {p.result && <ResultChart result={p.result} color={COLORS[i % COLORS.length]} />}
             <details>
               <summary>{p.status ? "What it covers" : p.summary || "What I did"}</summary>
               {p.role && <p class="role"><strong>Role:</strong> {p.role}</p>}

@@ -1,7 +1,7 @@
 {
   "name": "Feriel Bouguecha",
-  "headline": "Master 2 · Data science & AI · Paris Dauphine–PSL",
-  "status": "Looking for a Master 2 internship.",
+  "headline": "Master 2 AIDA · Data science & AI · Paris Dauphine–PSL",
+  "status": "Looking for a 6-month internship starting in February or March 2027.",
   "about": "Data science & AI engineer working on large language models, explainable AI and tabular machine learning. My master’s thesis compared small LLMs with tree-based models on tabular data and tested how faithful their explanations are. Internships at BIAT (anomaly detection, customer segmentation) and EY (SAS to Viya migration) add industry experience.",
   "languages": ["French C2", "English C1", "German B1", "Spanish B1"],
   "skills": [
@@ -19,7 +19,7 @@
   ],
   "timeline": [
     { "when": "Nov 2026", "what": "Graduated from ESPRIT", "note": "Engineering degree, Data Science. Highest honours: Mention Excellent, Félicitations du jury, 18/20." },
-    { "when": "Sep 2026", "what": "Started at Dauphine", "note": "" },
+    { "when": "Sep 2026", "what": "Started Master 2 AIDA, Paris Dauphine–PSL", "note": "Artificial Intelligence, Data and Agentic." },
     { "when": "Apr – Aug 2026", "what": "End-of-studies project (PFE)", "note": "Small LLMs vs tree-based models on tabular data, and how faithful their explanations are." },
     { "when": "Oct 2025 – Sep 2026", "what": "Exchange year, Philipps-Universität Marburg", "note": "M.Sc. Data Science." },
     { "when": "2022", "what": "Started at ESPRIT", "note": "Engineering cycle in Data Science. Ranked 1st in 4th year." },

@@ -9,7 +9,7 @@
   {
     "org": "EY Tunisia",
     "role": "Data Science Intern",
-    "when": "Jun – Aug 2025",
+    "when": "Jun – Jul 2025",
     "summary": "Reverse-engineered SAS scripts to extract their business logic, variables and procedures ahead of a migration to SAS Viya, and built Python tools that automate the extraction.",
     "tags": ["SAS", "Python", "Code parsing", "Data lineage"]
   },
