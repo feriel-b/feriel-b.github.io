@@ -22,3 +22,7 @@ simple = { limit = 5, period = 60 }
 name = "TOTAL_LIMIT"
 namespace_id = "1002"
 simple = { limit = 20, period = 60 }
+
+# Cloudflare also builds a preview for each pull request and fails without this block. It is empty on
+# purpose: the previews only check that the Worker builds, they are not connected to the site.
+[previews]
