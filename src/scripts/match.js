@@ -120,7 +120,8 @@ export function buildEvidence({ profile, projects, experience, certifications, a
   const scan = (text, where, kind) => findSkills(text).forEach((n) => (ev[n] ??= []).push({ where, kind }));
   projects.forEach((p) => scan([p.title, p.pitch, ...p.tags, ...p.stack, ...p.did].join(' , '), p.short + (p.status ? `, ${p.status.toLowerCase()}` : ''), 'project'));
   experience.forEach((x) => scan([x.summary, ...x.tags].join(' , '), `${x.org} internship`, 'internship'));
-  awards.forEach((a) => scan([a.summary, ...a.tags].join(' , '), `${a.project}, hackathon`, 'project'));
+  // An award whose project has its own card is already covered by that card.
+  awards.filter((a) => !projects.some((p) => p.short === a.project)).forEach((a) => scan([a.summary, ...a.tags].join(' , '), `${a.project}, hackathon`, 'project'));
   certifications.forEach((c) => scan(c.title, `${c.issuer} certificate`, 'certificate'));
   certifications.filter((c) => /aws/i.test(c.issuer)).forEach((c) => scan('AWS', `${c.issuer} ${c.title} certificate`, 'certificate'));
   profile.languages.forEach((l) => scan(l, l, 'language'));

@@ -28,7 +28,49 @@
     ],
     "links": [],
     "note": "Code is in a private repository.",
-    "short": "LLM on tabular data"
+    "short": "LLM on tabular data",
+    "result": {
+      "finding": "SHAP found features the model relied on. The model's own explanations were not clearly better than random.",
+      "axis": "Extra drop in the model's confidence when the chosen features are hidden, compared with hiding random ones",
+      "rows": [
+        { "label": "SHAP", "value": 0.162, "low": 0.131, "high": 0.195 },
+        { "label": "AttnLRP", "value": 0.047, "low": 0.019, "high": 0.081 },
+        { "label": "Self-explanation", "value": 0.028, "low": -0.0003, "high": 0.062 }
+      ],
+      "note": "Fine-tuned Qwen2.5-3B, Adult dataset, 100 rows, 95% intervals. SHAP uses the same masking as the test, which favours it. AttnLRP failed its conservation check, and the model was already over 99% confident on 61 rows."
+    }
+  },
+  {
+    "id": "rafik",
+    "short": "RAFIK",
+    "title": "RAFIK: booking a taxi by voice, in Tunisian darija",
+    "pitch": "A voice assistant that lets blind users book a taxi, find the right car and follow their ride by speaking.",
+    "context": "2nd place, AI for Inclusion Hackathon (EY x Dauphine x PNUD), Dec 2026",
+    "kind": "Team project",
+    "tags": [
+      "NLP",
+      "AI agents",
+      "Accessibility"
+    ],
+    "stack": [
+      "Speech-to-text",
+      "Tunisian darija NLP",
+      "Multi-agent"
+    ],
+    "role": "",
+    "summary": "What we did",
+    "did": [
+      "Built a voice assistant for the whole trip: booking the taxi, finding the right car and following the ride.",
+      "Split the work between four specialised agents.",
+      "Kept one rule: AI advises, deterministic rules make the safety-critical decisions.",
+      "Built it as a team in three days."
+    ],
+    "links": [
+      {
+        "label": "Award and photos",
+        "url": "#awards"
+      }
+    ]
   },
   {
     "id": "due-diligence",
@@ -164,7 +206,7 @@
   },
   {
     "id": "sas",
-    "title": "SAS to Python migration tooling",
+    "title": "SAS to SAS Viya migration tooling",
     "pitch": "Tools that read legacy SAS programs and extract which tables and libraries each one uses.",
     "context": "Internship, EY, Jun–Jul 2025",
     "kind": "Internship",

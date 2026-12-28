@@ -2,7 +2,7 @@
 // Chat with an LLM that only sees /kb.txt. Calls go through the proxy in worker/, never straight to a provider.
 interface Props { url: string }
 const { url } = Astro.props;
-const starters = ['What did Feriel do at BIAT?', 'Which projects use RAG?', 'What was the master’s thesis about?'];
+const starters = ['What did Feriel do at BIAT?', 'Which projects use RAG?', 'What was the end-of-studies project (PFE) about?'];
 ---
 <div class="ask" data-chat-url={url}>
   <button type="button" class="ask-open" aria-expanded="false" aria-controls="ask-box" hidden>

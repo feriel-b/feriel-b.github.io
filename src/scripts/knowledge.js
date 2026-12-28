@@ -21,6 +21,7 @@ export function buildKnowledge({ profile, projects, experience, certifications, 
     p.role && `Role: ${p.role}`,
     p.stack.length > 0 && `Stack: ${p.stack.join(', ')}`,
     ...p.did.map((d) => `- ${d}`),
+    p.result && `Result: ${p.result.finding} ${p.result.axis}: ${p.result.rows.map((r) => `${r.label} ${r.value} (95% interval ${r.low} to ${r.high})`).join(', ')}. ${p.result.note}`,
     p.note && `Note: ${p.note}`,
   ].filter(Boolean).join('\n')));
   add('Smaller projects', profile.moreWork.map((m) => `- ${m}`));

@@ -67,6 +67,15 @@ const wave = Array.from({ length: 61 }, (_, i) => `${i * 5},${35 + Math.sin(i * 
     <polyline points={river.slice(24).join(' ')} class="line" />
     {river.filter((_, i) => i % 3 === 0 && (i < 18 || i > 24)).map((p) => { const [x, y] = p.split(','); return <circle cx={x} cy={y} r="2.4" class="fill" />; })}
   </g>)}
+  {id === 'rafik' && (<g>
+    {[8, 18, 30, 14, 24, 10].map((h, i) => <rect x={16 + i * 11} y={35 - h / 2} width="6" height={h} rx="3" class="fill" />)}
+    <path d="M90 35h20" class="line" />
+    <path d="M136 14L160 35L136 56M136 14L112 35L136 56" class="line" />
+    {[[136, 14], [160, 35], [136, 56], [112, 35]].map(([x, y]) => <circle cx={x} cy={y} r="6" class="fill" />)}
+    <path d="M172 35h22" class="line" />
+    <path d="M210 44v-10h12l8-12h26l9 12h13v10z" class="soft" /><rect x="236" y="14" width="14" height="8" rx="2" class="fill" />
+    <circle cx="226" cy="46" r="6" class="fill" /><circle cx="262" cy="46" r="6" class="fill" />
+  </g>)}
 </svg>
 <style>
   .art { display:block; width:100%; height:56px; margin:-4px 0 10px; }
